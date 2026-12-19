@@ -78,7 +78,7 @@ Each `.npz` file has one row per fact and candidate: fact index, candidate index
 
 ## Limitations
 
-- Conversion quality was checked by two LLM judges on a sample (87% and 96% of 381 judgments accepted), not by human annotators. Removing every fact with a flagged, uncorrected item leaves 1,871 facts and changes the main effects by at most 1.5 points (`src/judge_sensitivity.py`). The reworded prompts were not part of this check.
+- Conversion quality was checked by two LLM judges on a sample (87% and 96% of 381 judgments accepted), not by human annotators. Removing every fact with a flagged, uncorrected item leaves 1,871 facts and changes the main effects by at most 1.5 points (`src/judge_sensitivity.py`). The reworded Urdu prompts were checked separately by one author, on one example per relation: same meaning, acceptable but slightly stiff Urdu.
 - Accuracy in original and Devanagari Urdu is close to chance in the BLOOM models.
 - BLOOM-7.1B reproduces the published English accuracy within 0.8 points but is 2.7 points low in French. The cause is unknown.
 
