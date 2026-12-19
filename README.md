@@ -84,4 +84,5 @@ Each `.npz` file has one row per fact and candidate: fact index, candidate index
 
 ## Credits
 
-Dataset, RankC and reference code: J. Qi, R. Fernández and A. Bisazza, [Cross-Lingual-Consistency](https://github.com/Betswish/Cross-Lingual-Consistency). AI tools were used throughout this project, including for code.
+Dataset, RankC and reference code: J. Qi, R. Fernández and A. Bisazza, [Cross-Lingual-Consistency](https://github.com/Betswish/Cross-Lingual-Consistency). AI coding tools were used to get help with coding and
+data audit.
