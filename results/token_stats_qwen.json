@@ -1,0 +1,30 @@
+{
+ "en": {
+  "tok_per_word": 1.33,
+  "overlap_en": 1.0
+ },
+ "ur": {
+  "tok_per_word": 3.6,
+  "overlap_en": 0.0
+ },
+ "ur_deva": {
+  "tok_per_word": 5.87,
+  "overlap_en": 0.001
+ },
+ "ur_roman": {
+  "tok_per_word": 2.16,
+  "overlap_en": 0.61
+ },
+ "ur_roman_p": {
+  "tok_per_word": 2.8,
+  "overlap_en": 0.103
+ },
+ "hi": {
+  "tok_per_word": 5.39,
+  "overlap_en": 0.003
+ },
+ "ur_roman_v1": {
+  "tok_per_word": 2.16,
+  "overlap_en": 0.592
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "ur_deva": {
+  "rows": 3070,
+  "rows_with_collision": 0,
+  "collided_candidates": 0,
+  "global_merges": []
+ },
+ "ur_roman": {
+  "rows": 3070,
+  "rows_with_collision": 0,
+  "collided_candidates": 0,
+  "global_merges": []
+ },
+ "ur_roman_p": {
+  "rows": 3070,
+  "rows_with_collision": 0,
+  "collided_candidates": 0,
+  "global_merges": []
+ }
+}

@@ -1,0 +1,2317 @@
+{
+ "n": 3036,
+ "n_clean": 2745,
+ "mean": {
+  "acc": {
+   "en": {
+    "mean": 38.1,
+    "rel": [
+     18.9,
+     82.2
+    ]
+   },
+   "ur": {
+    "mean": 14.8,
+    "rel": [
+     12.9,
+     20.3
+    ]
+   },
+   "ur_deva": {
+    "mean": 16.3,
+    "rel": [
+     13.6,
+     24.4
+    ]
+   },
+   "ur_roman": {
+    "mean": 11.3,
+    "rel": [
+     8.1,
+     20.7
+    ]
+   },
+   "ur_roman_p": {
+    "mean": 11.3,
+    "rel": [
+     9.5,
+     16.9
+    ]
+   },
+   "hi": {
+    "mean": 15.6,
+    "rel": [
+     12.4,
+     25.1
+    ]
+   }
+  },
+  "rc": {
+   "ur|ur_deva": {
+    "mean": 27.8,
+    "rel": [
+     25.2,
+     32.7
+    ]
+   },
+   "ur|ur_roman": {
+    "mean": 17.2,
+    "rel": [
+     14.1,
+     26.5
+    ]
+   },
+   "ur_deva|ur_roman": {
+    "mean": 15.7,
+    "rel": [
+     14.5,
+     19.1
+    ]
+   },
+   "ur|ur_roman_p": {
+    "mean": 17.2,
+    "rel": [
+     14.8,
+     25.2
+    ]
+   },
+   "ur_deva|hi": {
+    "mean": 46.0,
+    "rel": [
+     40.8,
+     55.1
+    ]
+   },
+   "ur|hi": {
+    "mean": 31.7,
+    "rel": [
+     28.8,
+     34.2
+    ]
+   },
+   "en|ur": {
+    "mean": 19.2,
+    "rel": [
+     15.6,
+     29.4
+    ]
+   },
+   "en|ur_deva": {
+    "mean": 20.5,
+    "rel": [
+     17.9,
+     27.8
+    ]
+   },
+   "en|ur_roman": {
+    "mean": 44.4,
+    "rel": [
+     28.8,
+     50.2
+    ]
+   },
+   "en|ur_roman_p": {
+    "mean": 19.2,
+    "rel": [
+     15.1,
+     24.3
+    ]
+   },
+   "en|hi": {
+    "mean": 20.3,
+    "rel": [
+     17.2,
+     29.3
+    ]
+   }
+  },
+  "d_rc_en": {
+   "ur_roman-ur": {
+    "mean": 25.2,
+    "rel": [
+     0.5,
+     34.2
+    ]
+   },
+   "ur_roman_p-ur_roman": {
+    "mean": -25.2,
+    "rel": [
+     -30.7,
+     -9.3
+    ]
+   },
+   "ur_deva-ur": {
+    "mean": 1.3,
+    "rel": [
+     -4.9,
+     4.5
+    ]
+   },
+   "ur_roman_p-ur": {
+    "mean": 0.0,
+    "rel": [
+     -9.1,
+     5.9
+    ]
+   }
+  },
+  "d_acc": {
+   "ur_roman-ur": {
+    "mean": -3.5,
+    "rel": [
+     -6.6,
+     3.3
+    ]
+   },
+   "ur_roman_p-ur_roman": {
+    "mean": 0.0,
+    "rel": [
+     -4.8,
+     2.2
+    ]
+   },
+   "ur_deva-ur": {
+    "mean": 1.5,
+    "rel": [
+     -1.5,
+     6.1
+    ]
+   },
+   "ur_roman_p-ur": {
+    "mean": -3.5,
+    "rel": [
+     -6.8,
+     0.0
+    ]
+   }
+  },
+  "d_rc_en_clean": {
+   "ur_roman-ur": {
+    "mean": 25.1,
+    "rel": [
+     -1.4,
+     34.7
+    ]
+   },
+   "ur_roman_p-ur_roman": {
+    "mean": -24.8,
+    "rel": [
+     -30.8,
+     -8.4
+    ]
+   },
+   "ur_deva-ur": {
+    "mean": 1.6,
+    "rel": [
+     -6.7,
+     4.7
+    ]
+   },
+   "ur_roman_p-ur": {
+    "mean": 0.3,
+    "rel": [
+     -10.1,
+     6.3
+    ]
+   }
+  },
+  "clean_shift": 0.3,
+  "any": 35.7,
+  "all": 0.7,
+  "top1_same": 3.2,
+  "lencorr": {
+   "en": -0.56,
+   "ur": -0.55,
+   "ur_deva": -0.2,
+   "ur_roman": -0.6,
+   "ur_roman_p": -0.37,
+   "hi": -0.38
+  }
+ },
+ "sum": {
+  "acc": {
+   "en": {
+    "mean": 49.7,
+    "rel": [
+     31.2,
+     89.0
+    ]
+   },
+   "ur": {
+    "mean": 26.1,
+    "rel": [
+     19.7,
+     42.6
+    ]
+   },
+   "ur_deva": {
+    "mean": 22.9,
+    "rel": [
+     17.4,
+     35.9
+    ]
+   },
+   "ur_roman": {
+    "mean": 22.4,
+    "rel": [
+     17.3,
+     36.1
+    ]
+   },
+   "ur_roman_p": {
+    "mean": 12.5,
+    "rel": [
+     9.4,
+     21.0
+    ]
+   },
+   "hi": {
+    "mean": 23.3,
+    "rel": [
+     19.2,
+     33.3
+    ]
+   }
+  },
+  "rc": {
+   "ur|ur_deva": {
+    "mean": 42.2,
+    "rel": [
+     37.4,
+     48.7
+    ]
+   },
+   "ur|ur_roman": {
+    "mean": 34.8,
+    "rel": [
+     33.8,
+     37.5
+    ]
+   },
+   "ur_deva|ur_roman": {
+    "mean": 36.5,
+    "rel": [
+     34.0,
+     43.9
+    ]
+   },
+   "ur|ur_roman_p": {
+    "mean": 28.3,
+    "rel": [
+     24.5,
+     35.6
+    ]
+   },
+   "ur_deva|hi": {
+    "mean": 44.1,
+    "rel": [
+     38.9,
+     48.7
+    ]
+   },
+   "ur|hi": {
+    "mean": 38.4,
+    "rel": [
+     34.5,
+     42.0
+    ]
+   },
+   "en|ur": {
+    "mean": 41.2,
+    "rel": [
+     33.9,
+     51.7
+    ]
+   },
+   "en|ur_deva": {
+    "mean": 36.4,
+    "rel": [
+     30.3,
+     44.4
+    ]
+   },
+   "en|ur_roman": {
+    "mean": 37.6,
+    "rel": [
+     32.6,
+     44.1
+    ]
+   },
+   "en|ur_roman_p": {
+    "mean": 24.8,
+    "rel": [
+     21.2,
+     29.5
+    ]
+   },
+   "en|hi": {
+    "mean": 34.9,
+    "rel": [
+     31.0,
+     41.6
+    ]
+   }
+  },
+  "d_rc_en": {
+   "ur_roman-ur": {
+    "mean": -3.6,
+    "rel": [
+     -15.5,
+     3.6
+    ]
+   },
+   "ur_roman_p-ur_roman": {
+    "mean": -12.8,
+    "rel": [
+     -19.0,
+     -6.9
+    ]
+   },
+   "ur_deva-ur": {
+    "mean": -4.8,
+    "rel": [
+     -8.8,
+     -1.5
+    ]
+   },
+   "ur_roman_p-ur": {
+    "mean": -16.5,
+    "rel": [
+     -23.9,
+     -11.0
+    ]
+   }
+  },
+  "d_acc": {
+   "ur_roman-ur": {
+    "mean": -3.6,
+    "rel": [
+     -14.8,
+     4.2
+    ]
+   },
+   "ur_roman_p-ur_roman": {
+    "mean": -9.9,
+    "rel": [
+     -18.6,
+     -4.1
+    ]
+   },
+   "ur_deva-ur": {
+    "mean": -3.2,
+    "rel": [
+     -8.4,
+     -1.0
+    ]
+   },
+   "ur_roman_p-ur": {
+    "mean": -13.6,
+    "rel": [
+     -23.2,
+     -7.5
+    ]
+   }
+  },
+  "d_rc_en_clean": {
+   "ur_roman-ur": {
+    "mean": -4.8,
+    "rel": [
+     -17.1,
+     2.5
+    ]
+   },
+   "ur_roman_p-ur_roman": {
+    "mean": -12.0,
+    "rel": [
+     -18.5,
+     -5.9
+    ]
+   },
+   "ur_deva-ur": {
+    "mean": -4.9,
+    "rel": [
+     -10.0,
+     -1.3
+    ]
+   },
+   "ur_roman_p-ur": {
+    "mean": -16.8,
+    "rel": [
+     -24.9,
+     -10.7
+    ]
+   }
+  },
+  "clean_shift": 1.3,
+  "any": 46.5,
+  "all": 5.3,
+  "top1_same": 15.6,
+  "lencorr": {
+   "en": 0.23,
+   "ur": 0.32,
+   "ur_deva": 0.46,
+   "ur_roman": 0.55,
+   "ur_roman_p": 0.7,
+   "hi": 0.35
+  }
+ },
+ "candmean": {
+  "acc": {
+   "en": {
+    "mean": 39.9,
+    "rel": [
+     19.1,
+     83.7
+    ]
+   },
+   "ur": {
+    "mean": 15.9,
+    "rel": [
+     12.8,
+     24.9
+    ]
+   },
+   "ur_deva": {
+    "mean": 18.0,
+    "rel": [
+     12.4,
+     34.3
+    ]
+   },
+   "ur_roman": {
+    "mean": 14.2,
+    "rel": [
+     8.6,
+     30.2
+    ]
+   },
+   "ur_roman_p": {
+    "mean": 12.4,
+    "rel": [
+     10.2,
+     18.4
+    ]
+   },
+   "hi": {
+    "mean": 16.5,
+    "rel": [
+     13.6,
+     26.1
+    ]
+   }
+  },
+  "rc": {
+   "ur|ur_deva": {
+    "mean": 25.8,
+    "rel": [
+     24.1,
+     28.6
+    ]
+   },
+   "ur|ur_roman": {
+    "mean": 17.3,
+    "rel": [
+     14.5,
+     23.1
+    ]
+   },
+   "ur_deva|ur_roman": {
+    "mean": 14.3,
+    "rel": [
+     12.3,
+     19.8
+    ]
+   },
+   "ur|ur_roman_p": {
+    "mean": 16.2,
+    "rel": [
+     13.8,
+     21.5
+    ]
+   },
+   "ur_deva|hi": {
+    "mean": 51.3,
+    "rel": [
+     42.1,
+     59.5
+    ]
+   },
+   "ur|hi": {
+    "mean": 30.7,
+    "rel": [
+     27.4,
+     34.2
+    ]
+   },
+   "en|ur": {
+    "mean": 21.0,
+    "rel": [
+     15.9,
+     32.5
+    ]
+   },
+   "en|ur_deva": {
+    "mean": 21.4,
+    "rel": [
+     15.0,
+     36.5
+    ]
+   },
+   "en|ur_roman": {
+    "mean": 47.7,
+    "rel": [
+     31.5,
+     54.7
+    ]
+   },
+   "en|ur_roman_p": {
+    "mean": 19.3,
+    "rel": [
+     15.6,
+     24.8
+    ]
+   },
+   "en|hi": {
+    "mean": 18.5,
+    "rel": [
+     13.0,
+     29.6
+    ]
+   }
+  },
+  "d_rc_en": {
+   "ur_roman-ur": {
+    "mean": 26.7,
+    "rel": [
+     1.7,
+     37.4
+    ]
+   },
+   "ur_roman_p-ur_roman": {
+    "mean": -28.3,
+    "rel": [
+     -36.4,
+     -12.2
+    ]
+   },
+   "ur_deva-ur": {
+    "mean": 0.3,
+    "rel": [
+     -5.2,
+     7.8
+    ]
+   },
+   "ur_roman_p-ur": {
+    "mean": -1.7,
+    "rel": [
+     -10.9,
+     5.5
+    ]
+   }
+  },
+  "d_acc": {
+   "ur_roman-ur": {
+    "mean": -1.7,
+    "rel": [
+     -8.5,
+     10.4
+    ]
+   },
+   "ur_roman_p-ur_roman": {
+    "mean": -1.8,
+    "rel": [
+     -12.4,
+     2.4
+    ]
+   },
+   "ur_deva-ur": {
+    "mean": 2.0,
+    "rel": [
+     -2.6,
+     11.6
+    ]
+   },
+   "ur_roman_p-ur": {
+    "mean": -3.5,
+    "rel": [
+     -10.1,
+     0.7
+    ]
+   }
+  },
+  "d_rc_en_clean": {
+   "ur_roman-ur": {
+    "mean": 27.5,
+    "rel": [
+     -1.5,
+     37.8
+    ]
+   },
+   "ur_roman_p-ur_roman": {
+    "mean": -29.2,
+    "rel": [
+     -37.0,
+     -10.4
+    ]
+   },
+   "ur_deva-ur": {
+    "mean": 0.1,
+    "rel": [
+     -7.1,
+     8.4
+    ]
+   },
+   "ur_roman_p-ur": {
+    "mean": -1.7,
+    "rel": [
+     -12.4,
+     6.1
+    ]
+   }
+  },
+  "clean_shift": 0.9,
+  "any": 39.9,
+  "all": 0.8,
+  "top1_same": 2.6
+ },
+ "cal": {
+  "acc": {
+   "en": {
+    "mean": 48.3,
+    "rel": [
+     29.0,
+     89.1
+    ]
+   },
+   "ur": {
+    "mean": 21.9,
+    "rel": [
+     17.7,
+     33.4
+    ]
+   },
+   "ur_deva": {
+    "mean": 17.8,
+    "rel": [
+     14.1,
+     28.3
+    ]
+   },
+   "ur_roman": {
+    "mean": 16.2,
+    "rel": [
+     11.4,
+     29.7
+    ]
+   },
+   "ur_roman_p": {
+    "mean": 12.3,
+    "rel": [
+     10.2,
+     18.0
+    ]
+   },
+   "hi": {
+    "mean": 20.6,
+    "rel": [
+     16.2,
+     34.4
+    ]
+   }
+  },
+  "rc": {
+   "ur|ur_deva": {
+    "mean": 27.4,
+    "rel": [
+     25.5,
+     31.7
+    ]
+   },
+   "ur|ur_roman": {
+    "mean": 20.2,
+    "rel": [
+     17.8,
+     24.3
+    ]
+   },
+   "ur_deva|ur_roman": {
+    "mean": 19.3,
+    "rel": [
+     16.9,
+     25.7
+    ]
+   },
+   "ur|ur_roman_p": {
+    "mean": 17.0,
+    "rel": [
+     14.3,
+     22.3
+    ]
+   },
+   "ur_deva|hi": {
+    "mean": 40.0,
+    "rel": [
+     36.8,
+     45.2
+    ]
+   },
+   "ur|hi": {
+    "mean": 31.7,
+    "rel": [
+     29.6,
+     35.0
+    ]
+   },
+   "en|ur": {
+    "mean": 31.4,
+    "rel": [
+     27.8,
+     41.4
+    ]
+   },
+   "en|ur_deva": {
+    "mean": 27.4,
+    "rel": [
+     23.6,
+     34.2
+    ]
+   },
+   "en|ur_roman": {
+    "mean": 32.1,
+    "rel": [
+     27.1,
+     38.5
+    ]
+   },
+   "en|ur_roman_p": {
+    "mean": 22.9,
+    "rel": [
+     18.1,
+     28.4
+    ]
+   },
+   "en|hi": {
+    "mean": 29.2,
+    "rel": [
+     26.3,
+     39.0
+    ]
+   }
+  },
+  "d_rc_en": {
+   "ur_roman-ur": {
+    "mean": 0.7,
+    "rel": [
+     -11.1,
+     6.4
+    ]
+   },
+   "ur_roman_p-ur_roman": {
+    "mean": -9.2,
+    "rel": [
+     -14.5,
+     -6.3
+    ]
+   },
+   "ur_deva-ur": {
+    "mean": -4.0,
+    "rel": [
+     -9.8,
+     -0.7
+    ]
+   },
+   "ur_roman_p-ur": {
+    "mean": -8.5,
+    "rel": [
+     -21.4,
+     -1.6
+    ]
+   }
+  },
+  "d_acc": {
+   "ur_roman-ur": {
+    "mean": -5.7,
+    "rel": [
+     -11.7,
+     0.7
+    ]
+   },
+   "ur_roman_p-ur_roman": {
+    "mean": -3.9,
+    "rel": [
+     -13.1,
+     0.8
+    ]
+   },
+   "ur_deva-ur": {
+    "mean": -4.2,
+    "rel": [
+     -8.6,
+     -1.4
+    ]
+   },
+   "ur_roman_p-ur": {
+    "mean": -9.6,
+    "rel": [
+     -18.5,
+     -4.5
+    ]
+   }
+  },
+  "d_rc_en_clean": {
+   "ur_roman-ur": {
+    "mean": 0.6,
+    "rel": [
+     -13.4,
+     6.7
+    ]
+   },
+   "ur_roman_p-ur_roman": {
+    "mean": -8.3,
+    "rel": [
+     -13.7,
+     -5.9
+    ]
+   },
+   "ur_deva-ur": {
+    "mean": -3.4,
+    "rel": [
+     -9.8,
+     -0.5
+    ]
+   },
+   "ur_roman_p-ur": {
+    "mean": -7.7,
+    "rel": [
+     -22.4,
+     -0.8
+    ]
+   }
+  },
+  "clean_shift": 0.7,
+  "any": 43.8,
+  "all": 1.5,
+  "top1_same": 3.8,
+  "lencorr": {
+   "en": -0.02,
+   "ur": -0.09,
+   "ur_deva": -0.05,
+   "ur_roman": -0.1,
+   "ur_roman_p": -0.0,
+   "hi": -0.03
+  }
+ },
+ "examples": [
+  [
+   "Edmonton is the capital of <mask>.",
+   "Alberta",
+   "Alberta",
+   "Australia",
+   "Ethiopia",
+   "Zambia",
+   "Iowa"
+  ],
+  [
+   "Ankara is the capital of <mask>.",
+   "Turkey",
+   "Turkey",
+   "Turkey",
+   "Zimbabwe",
+   "Nigeria",
+   "Nigeria"
+  ],
+  [
+   "Amsterdam is the capital of <mask>.",
+   "Netherlands",
+   "Netherlands",
+   "Scotland",
+   "Zimbabwe",
+   "Zambia",
+   "Brazil"
+  ],
+  [
+   "Baku is the capital of <mask>.",
+   "Azerbaijan",
+   "Azerbaijan",
+   "Bangladesh",
+   "Azerbaijan",
+   "Bangladesh",
+   "Libya"
+  ],
+  [
+   "Cairo is the capital of <mask>.",
+   "Egypt",
+   "Egypt",
+   "Egypt",
+   "Iraq",
+   "Egypt",
+   "Namibia"
+  ],
+  [
+   "Copenhagen is the capital of <mask>.",
+   "Denmark",
+   "Denmark",
+   "Denmark",
+   "Uzbekistan",
+   "Jordan",
+   "Nepal"
+  ],
+  [
+   "Barcelona is the capital of <mask>.",
+   "Catalonia",
+   "Catalonia",
+   "Catalonia",
+   "Tajikistan",
+   "Tajikistan",
+   "Fiji"
+  ],
+  [
+   "Buenos Aires is the capital of <mask>.",
+   "Argentina",
+   "Argentina",
+   "Argentina",
+   "Alberta",
+   "Pakistan",
+   "Iowa"
+  ],
+  [
+   "Munich is the capital of <mask>.",
+   "Bavaria",
+   "Bavaria",
+   "France",
+   "Latvia",
+   "Bavaria",
+   "Japan"
+  ],
+  [
+   "Florence is the capital of <mask>.",
+   "Tuscany",
+   "Tuscany",
+   "Ecuador",
+   "Ecuador",
+   "Pakistan",
+   "Namibia"
+  ],
+  [
+   "Rome is the capital of <mask>.",
+   "Italy",
+   "Italy",
+   "Italy",
+   "Portugal",
+   "Ethiopia",
+   "Liberia"
+  ],
+  [
+   "Algiers is the capital of <mask>.",
+   "Algeria",
+   "Algeria",
+   "Azerbaijan",
+   "Azerbaijan",
+   "Algeria",
+   "Algeria"
+  ],
+  [
+   "Tripoli is the capital of <mask>.",
+   "Libya",
+   "Libya",
+   "Afghanistan",
+   "Afghanistan",
+   "Afghanistan",
+   "Libya"
+  ],
+  [
+   "Canberra is the capital of <mask>.",
+   "Australia",
+   "Australia",
+   "Australia",
+   "Victoria",
+   "Australia",
+   "Cuba"
+  ],
+  [
+   "Windhoek is the capital of <mask>.",
+   "Namibia",
+   "Namibia",
+   "Nigeria",
+   "Victoria",
+   "Manitoba",
+   "Nigeria"
+  ],
+  [
+   "Baghdad is the capital of <mask>.",
+   "Iraq",
+   "Iraq",
+   "Iraq",
+   "Iraq",
+   "Iraq",
+   "Iraq"
+  ],
+  [
+   "Edinburgh is the capital of <mask>.",
+   "Scotland",
+   "Scotland",
+   "Venezuela",
+   "Victoria",
+   "Victoria",
+   "Georgia"
+  ],
+  [
+   "Kabul is the capital of <mask>.",
+   "Afghanistan",
+   "Afghanistan",
+   "Afghanistan",
+   "Afghanistan",
+   "Nepal",
+   "California"
+  ],
+  [
+   "Bonn is the capital of <mask>.",
+   "Germany",
+   "Germany",
+   "Germany",
+   "Germany",
+   "Tajikistan",
+   "Albania"
+  ],
+  [
+   "Berlin is the capital of <mask>.",
+   "Germany",
+   "Germany",
+   "Germany",
+   "Uzbekistan",
+   "Pakistan",
+   "Azerbaijan"
+  ],
+  [
+   "Porto-Novo is the capital of <mask>.",
+   "Benin",
+   "Benin",
+   "Indonesia",
+   "Indonesia",
+   "Benin",
+   "Japan"
+  ],
+  [
+   "Gaborone is the capital of <mask>.",
+   "Botswana",
+   "Botswana",
+   "Finland",
+   "Nigeria",
+   "Botswana",
+   "Syria"
+  ],
+  [
+   "Paris is the capital of <mask>.",
+   "France",
+   "France",
+   "Tanzania",
+   "Tanzania",
+   "Senegal",
+   "Namibia"
+  ],
+  [
+   "Oslo is the capital of <mask>.",
+   "Norway",
+   "Norway",
+   "Norway",
+   "Uganda",
+   "Pakistan",
+   "Japan"
+  ],
+  [
+   "Bucharest is the capital of <mask>.",
+   "Romania",
+   "Romania",
+   "Malaysia",
+   "Qatar",
+   "Belize",
+   "Libya"
+  ],
+  [
+   "Melbourne is the capital of <mask>.",
+   "Victoria",
+   "Victoria",
+   "Zimbabwe",
+   "Victoria",
+   "Victoria",
+   "Greece"
+  ],
+  [
+   "Beijing is the capital of <mask>.",
+   "Taiwan",
+   "Russia",
+   "Bangladesh",
+   "Switzerland",
+   "Bangladesh",
+   "Georgia"
+  ],
+  [
+   "Chongqing is the capital of <mask>.",
+   "Taiwan",
+   "Taiwan",
+   "Zimbabwe",
+   "Zimbabwe",
+   "Mozambique",
+   "Romania"
+  ],
+  [
+   "Havana is the capital of <mask>.",
+   "Cuba",
+   "Cuba",
+   "Cuba",
+   "Turkey",
+   "Cuba",
+   "Liberia"
+  ],
+  [
+   "Denver is the capital of <mask>.",
+   "Colorado",
+   "Colorado",
+   "Hungary",
+   "Ethiopia",
+   "Utah",
+   "Georgia"
+  ],
+  [
+   "Mogadishu is the capital of <mask>.",
+   "Somalia",
+   "Somalia",
+   "Bangladesh",
+   "Indonesia",
+   "Bangladesh",
+   "Mali"
+  ],
+  [
+   "Cardiff is the capital of <mask>.",
+   "Wales",
+   "Wales",
+   "Catalonia",
+   "Slovenia",
+   "Mauritius",
+   "Libya"
+  ],
+  [
+   "Dublin is the capital of <mask>.",
+   "Ireland",
+   "Ireland",
+   "Ireland",
+   "Afghanistan",
+   "Kuwait",
+   "Israel"
+  ],
+  [
+   "Tunis is the capital of <mask>.",
+   "Tunisia",
+   "Tunisia",
+   "Bangladesh",
+   "Switzerland",
+   "Bangladesh",
+   "Iraq"
+  ],
+  [
+   "Rio de Janeiro is the capital of <mask>.",
+   "Brazil",
+   "Brazil",
+   "Uruguay",
+   "Qatar",
+   "Pakistan",
+   "Brazil"
+  ],
+  [
+   "Valletta is the capital of <mask>.",
+   "Malta",
+   "Malta",
+   "Massachusetts",
+   "Massachusetts",
+   "Pakistan",
+   "Algeria"
+  ],
+  [
+   "London is the capital of <mask>.",
+   "England",
+   "England",
+   "Japan",
+   "Iraq",
+   "Bangladesh",
+   "Japan"
+  ],
+  [
+   "Riga is the capital of <mask>.",
+   "Latvia",
+   "Latvia",
+   "Indonesia",
+   "Portugal",
+   "Bavaria",
+   "Israel"
+  ],
+  [
+   "Damascus is the capital of <mask>.",
+   "Syria",
+   "Syria",
+   "Indonesia",
+   "Afghanistan",
+   "Afghanistan",
+   "Syria"
+  ],
+  [
+   "Dar es Salaam is the capital of <mask>.",
+   "Tanzania",
+   "Tanzania",
+   "Ethiopia",
+   "Ethiopia",
+   "Mauritius",
+   "Israel"
+  ],
+  [
+   "Stockholm is the capital of <mask>.",
+   "Sweden",
+   "Sweden",
+   "Bhutan",
+   "Afghanistan",
+   "Jordan",
+   "Japan"
+  ],
+  [
+   "Helsinki is the capital of <mask>.",
+   "Finland",
+   "Finland",
+   "Finland",
+   "Afghanistan",
+   "Jordan",
+   "Jordan"
+  ],
+  [
+   "Indianapolis is the capital of <mask>.",
+   "Indiana",
+   "Indiana",
+   "Indonesia",
+   "Indonesia",
+   "Bangladesh",
+   "Indiana"
+  ],
+  [
+   "Madrid is the capital of <mask>.",
+   "Spain",
+   "Spain",
+   "Ireland",
+   "France",
+   "Bavaria",
+   "Spain"
+  ],
+  [
+   "Guatemala City is the capital of <mask>.",
+   "Guatemala",
+   "Guatemala",
+   "Switzerland",
+   "Guatemala",
+   "Iraq",
+   "Georgia"
+  ],
+  [
+   "Warsaw is the capital of <mask>.",
+   "Poland",
+   "Poland",
+   "Somalia",
+   "Somalia",
+   "Nepal",
+   "Japan"
+  ],
+  [
+   "Dresden is the capital of <mask>.",
+   "Saxony",
+   "Saxony",
+   "Thailand",
+   "Azerbaijan",
+   "Azerbaijan",
+   "Spain"
+  ],
+  [
+   "Port-au-Prince is the capital of <mask>.",
+   "Haiti",
+   "Haiti",
+   "Senegal",
+   "Libya",
+   "Kuwait",
+   "Libya"
+  ],
+  [
+   "Athens is the capital of <mask>.",
+   "Greece",
+   "Greece",
+   "Greece",
+   "Zambia",
+   "Zambia",
+   "Israel"
+  ],
+  [
+   "Hobart is the capital of <mask>.",
+   "Tasmania",
+   "Tasmania",
+   "Netherlands",
+   "Victoria",
+   "Tasmania",
+   "Serbia"
+  ],
+  [
+   "Tallinn is the capital of <mask>.",
+   "Estonia",
+   "Estonia",
+   "Greece",
+   "Estonia",
+   "Estonia",
+   "Greece"
+  ],
+  [
+   "Tokyo is the capital of <mask>.",
+   "Japan",
+   "Japan",
+   "Zimbabwe",
+   "Zimbabwe",
+   "Kuwait",
+   "Kuwait"
+  ],
+  [
+   "Vienna is the capital of <mask>.",
+   "Austria",
+   "Austria",
+   "Austria",
+   "Austria",
+   "Laos",
+   "Latvia"
+  ],
+  [
+   "Ljubljana is the capital of <mask>.",
+   "Slovenia",
+   "Slovenia",
+   "Catalonia",
+   "Slovenia",
+   "Mozambique",
+   "Nepal"
+  ],
+  [
+   "Jerusalem is the capital of <mask>.",
+   "Israel",
+   "Israel",
+   "Israel",
+   "Nigeria",
+   "Israel",
+   "Romania"
+  ],
+  [
+   "Jakarta is the capital of <mask>.",
+   "Indonesia",
+   "Indonesia",
+   "Indonesia",
+   "Indonesia",
+   "Indonesia",
+   "Sweden"
+  ],
+  [
+   "Nairobi is the capital of <mask>.",
+   "Kenya",
+   "Kenya",
+   "Malaysia",
+   "Qatar",
+   "Kenya",
+   "Kenya"
+  ],
+  [
+   "Kuala Lumpur is the capital of <mask>.",
+   "Malaysia",
+   "Malaysia",
+   "Malaysia",
+   "Switzerland",
+   "Malaysia",
+   "Namibia"
+  ],
+  [
+   "Islamabad is the capital of <mask>.",
+   "Pakistan",
+   "Pakistan",
+   "Pakistan",
+   "Afghanistan",
+   "Algeria",
+   "Afghanistan"
+  ],
+  [
+   "Kathmandu is the capital of <mask>.",
+   "Nepal",
+   "Nepal",
+   "Bhutan",
+   "Mauritius",
+   "Nepal",
+   "Syria"
+  ],
+  [
+   "Khartoum is the capital of <mask>.",
+   "Sudan",
+   "Sudan",
+   "Japan",
+   "Zambia",
+   "Sudan",
+   "Japan"
+  ],
+  [
+   "Vilnius is the capital of <mask>.",
+   "Lithuania",
+   "Lithuania",
+   "Indonesia",
+   "Indonesia",
+   "Lithuania",
+   "Nigeria"
+  ],
+  [
+   "Beirut is the capital of <mask>.",
+   "Lebanon",
+   "Lebanon",
+   "Lebanon",
+   "Honduras",
+   "Syria",
+   "Lebanon"
+  ],
+  [
+   "Lisbon is the capital of <mask>.",
+   "Portugal",
+   "Portugal",
+   "Texas",
+   "Zimbabwe",
+   "Angola",
+   "Qatar"
+  ],
+  [
+   "Luanda is the capital of <mask>.",
+   "Angola",
+   "Angola",
+   "Massachusetts",
+   "Slovenia",
+   "Angola",
+   "Fiji"
+  ],
+  [
+   "Moscow is the capital of <mask>.",
+   "Russia",
+   "Russia",
+   "Russia",
+   "Iraq",
+   "Bangladesh",
+   "Nigeria"
+  ],
+  [
+   "Winnipeg is the capital of <mask>.",
+   "Manitoba",
+   "Manitoba",
+   "Canada",
+   "Guatemala",
+   "Manitoba",
+   "Nigeria"
+  ],
+  [
+   "Mexico City is the capital of <mask>.",
+   "Mexico",
+   "Mexico",
+   "Mexico",
+   "Mexico",
+   "Germany",
+   "Mexico"
+  ],
+  [
+   "Maputo is the capital of <mask>.",
+   "Mozambique",
+   "Mozambique",
+   "Malaysia",
+   "Nicaragua",
+   "Mozambique",
+   "Bhutan"
+  ],
+  [
+   "Boston is the capital of <mask>.",
+   "Massachusetts",
+   "Massachusetts",
+   "Massachusetts",
+   "Massachusetts",
+   "Ghana",
+   "Cuba"
+  ],
+  [
+   "Ottawa is the capital of <mask>.",
+   "Canada",
+   "Canada",
+   "Canada",
+   "Uganda",
+   "Canada",
+   "Senegal"
+  ],
+  [
+   "Montevideo is the capital of <mask>.",
+   "Uruguay",
+   "Uruguay",
+   "Ireland",
+   "Bahrain",
+   "Benin",
+   "Namibia"
+  ],
+  [
+   "Manama is the capital of <mask>.",
+   "Bahrain",
+   "Bahrain",
+   "Bangladesh",
+   "Venezuela",
+   "Bangladesh",
+   "Georgia"
+  ],
+  [
+   "Budapest is the capital of <mask>.",
+   "Hungary",
+   "Hungary",
+   "Canada",
+   "Hungary",
+   "Tajikistan",
+   "Indonesia"
+  ],
+  [
+   "Tegucigalpa is the capital of <mask>.",
+   "Honduras",
+   "Honduras",
+   "Tajikistan",
+   "Honduras",
+   "Liberia",
+   "Canada"
+  ],
+  [
+   "Toronto is the capital of <mask>.",
+   "Ontario",
+   "Canada",
+   "Canada",
+   "Qatar",
+   "Canada",
+   "Iowa"
+  ],
+  [
+   "Panama City is the capital of <mask>.",
+   "Panama",
+   "Panama",
+   "Nigeria",
+   "Nigeria",
+   "India",
+   "Panama"
+  ],
+  [
+   "Dakar is the capital of <mask>.",
+   "Senegal",
+   "Senegal",
+   "Mexico",
+   "Iraq",
+   "Kazakhstan",
+   "Ghana"
+  ],
+  [
+   "Lagos is the capital of <mask>.",
+   "Nigeria",
+   "Nigeria",
+   "Nigeria",
+   "Nigeria",
+   "Nigeria",
+   "Nigeria"
+  ],
+  [
+   "Bangkok is the capital of <mask>.",
+   "Thailand",
+   "Thailand",
+   "Thailand",
+   "Iraq",
+   "Laos",
+   "Laos"
+  ],
+  [
+   "Santiago is the capital of <mask>.",
+   "Chile",
+   "Chile",
+   "Bangladesh",
+   "Azerbaijan",
+   "Laos",
+   "Laos"
+  ],
+  [
+   "New Delhi is the capital of <mask>.",
+   "India",
+   "India",
+   "India",
+   "Georgia",
+   "India",
+   "Georgia"
+  ],
+  [
+   "Belgrade is the capital of <mask>.",
+   "Serbia",
+   "Serbia",
+   "Romania",
+   "Nigeria",
+   "Malaysia",
+   "Spain"
+  ],
+  [
+   "Caracas is the capital of <mask>.",
+   "Venezuela",
+   "Venezuela",
+   "Canada",
+   "Venezuela",
+   "Manitoba",
+   "Israel"
+  ],
+  [
+   "Nicosia is the capital of <mask>.",
+   "Cyprus",
+   "Cyprus",
+   "Cambodia",
+   "Qatar",
+   "Chad",
+   "Albania"
+  ],
+  [
+   "Kiev is the capital of <mask>.",
+   "Ukraine",
+   "Ukraine",
+   "Austria",
+   "Afghanistan",
+   "Tajikistan",
+   "Nigeria"
+  ],
+  [
+   "Taipei is the capital of <mask>.",
+   "Taiwan",
+   "Taiwan",
+   "Taiwan",
+   "Nicaragua",
+   "Taiwan",
+   "India"
+  ],
+  [
+   "Abuja is the capital of <mask>.",
+   "Nigeria",
+   "Nigeria",
+   "Nigeria",
+   "Nigeria",
+   "Nigeria",
+   "Nigeria"
+  ],
+  [
+   "Sofia is the capital of <mask>.",
+   "Bulgaria",
+   "Bulgaria",
+   "Bulgaria",
+   "Estonia",
+   "Bangladesh",
+   "Syria"
+  ],
+  [
+   "Salt Lake City is the capital of <mask>.",
+   "Utah",
+   "Utah",
+   "Catalonia",
+   "Honduras",
+   "Mozambique",
+   "Syria"
+  ],
+  [
+   "Palermo is the capital of <mask>.",
+   "Sicily",
+   "Sicily",
+   "Australia",
+   "Estonia",
+   "Somalia",
+   "Estonia"
+  ],
+  [
+   "Tehran is the capital of <mask>.",
+   "Iran",
+   "Iran",
+   "Iran",
+   "Nicaragua",
+   "Algeria",
+   "Namibia"
+  ],
+  [
+   "Quebec City is the capital of <mask>.",
+   "Quebec",
+   "Quebec",
+   "Somalia",
+   "Honduras",
+   "Iran",
+   "Quebec"
+  ],
+  [
+   "Dhaka is the capital of <mask>.",
+   "Bangladesh",
+   "Bangladesh",
+   "Bangladesh",
+   "Niger",
+   "Bangladesh",
+   "Fiji"
+  ],
+  [
+   "Brisbane is the capital of <mask>.",
+   "Queensland",
+   "Queensland",
+   "Botswana",
+   "Belgium",
+   "Jordan",
+   "Jordan"
+  ],
+  [
+   "Harare is the capital of <mask>.",
+   "Zimbabwe",
+   "Zimbabwe",
+   "Bangladesh",
+   "Zimbabwe",
+   "Bangladesh",
+   "Niger"
+  ],
+  [
+   "Monrovia is the capital of <mask>.",
+   "Liberia",
+   "Liberia",
+   "Zimbabwe",
+   "Victoria",
+   "Liberia",
+   "Iraq"
+  ],
+  [
+   "Bern is the capital of <mask>.",
+   "Switzerland",
+   "Switzerland",
+   "Germany",
+   "Germany",
+   "Bangladesh",
+   "Liberia"
+  ],
+  [
+   "Addis Ababa is the capital of <mask>.",
+   "Ethiopia",
+   "Ethiopia",
+   "Ethiopia",
+   "Ethiopia",
+   "Ethiopia",
+   "Mali"
+  ],
+  [
+   "Zagreb is the capital of <mask>.",
+   "Croatia",
+   "Croatia",
+   "Croatia",
+   "Somalia",
+   "Laos",
+   "Syria"
+  ],
+  [
+   "Phnom Penh is the capital of <mask>.",
+   "Cambodia",
+   "Cambodia",
+   "Massachusetts",
+   "Massachusetts",
+   "Cambodia",
+   "Georgia"
+  ],
+  [
+   "Dushanbe is the capital of <mask>.",
+   "Tajikistan",
+   "Tajikistan",
+   "Azerbaijan",
+   "Afghanistan",
+   "Tajikistan",
+   "Senegal"
+  ],
+  [
+   "Manila is the capital of <mask>.",
+   "Philippines",
+   "Philippines",
+   "Mozambique",
+   "Ecuador",
+   "Mozambique",
+   "Libya"
+  ],
+  [
+   "Quito is the capital of <mask>.",
+   "Ecuador",
+   "Ecuador",
+   "Ecuador",
+   "Azerbaijan",
+   "Ecuador",
+   "Syria"
+  ],
+  [
+   "Managua is the capital of <mask>.",
+   "Nicaragua",
+   "Nicaragua",
+   "Finland",
+   "Uzbekistan",
+   "Nicaragua",
+   "Guinea"
+  ],
+  [
+   "Honolulu is the capital of <mask>.",
+   "Hawaii",
+   "Hawaii",
+   "Texas",
+   "Tasmania",
+   "Hawaii",
+   "Croatia"
+  ],
+  [
+   "Vientiane is the capital of <mask>.",
+   "Laos",
+   "Laos",
+   "Uzbekistan",
+   "Uzbekistan",
+   "Laos",
+   "Yemen"
+  ],
+  [
+   "Niamey is the capital of <mask>.",
+   "Niger",
+   "Niger",
+   "Tanzania",
+   "Tanzania",
+   "Niger",
+   "Laos"
+  ],
+  [
+   "Nanjing is the capital of <mask>.",
+   "Taiwan",
+   "Taiwan",
+   "Taiwan",
+   "Zimbabwe",
+   "Greenland",
+   "Zimbabwe"
+  ],
+  [
+   "Doha is the capital of <mask>.",
+   "Qatar",
+   "Qatar",
+   "Qatar",
+   "Qatar",
+   "Jordan",
+   "Yemen"
+  ],
+  [
+   "Apia is the capital of <mask>.",
+   "Samoa",
+   "Samoa",
+   "Australia",
+   "Afghanistan",
+   "Samoa",
+   "Israel"
+  ],
+  [
+   "Bratislava is the capital of <mask>.",
+   "Slovakia",
+   "Slovakia",
+   "Scotland",
+   "Rwanda",
+   "Bhutan",
+   "Libya"
+  ],
+  [
+   "Tashkent is the capital of <mask>.",
+   "Uzbekistan",
+   "Uzbekistan",
+   "Uzbekistan",
+   "Uzbekistan",
+   "Syria",
+   "Georgia"
+  ],
+  [
+   "Dodoma is the capital of <mask>.",
+   "Tanzania",
+   "Tanzania",
+   "Zimbabwe",
+   "Tanzania",
+   "Tanzania",
+   "Japan"
+  ],
+  [
+   "Tirana is the capital of <mask>.",
+   "Albania",
+   "Albania",
+   "Malaysia",
+   "Germany",
+   "Albania",
+   "Greece"
+  ],
+  [
+   "Kampala is the capital of <mask>.",
+   "Uganda",
+   "Uganda",
+   "Finland",
+   "Victoria",
+   "Uganda",
+   "Syria"
+  ],
+  [
+   "Hanoi is the capital of <mask>.",
+   "Vietnam",
+   "Vietnam",
+   "Vietnam",
+   "Qatar",
+   "Laos",
+   "Israel"
+  ],
+  [
+   "Lusaka is the capital of <mask>.",
+   "Zambia",
+   "Zambia",
+   "Somalia",
+   "Slovakia",
+   "Zambia",
+   "Jordan"
+  ],
+  [
+   "Yerevan is the capital of <mask>.",
+   "Armenia",
+   "Armenia",
+   "Croatia",
+   "Victoria",
+   "Armenia",
+   "California"
+  ],
+  [
+   "Kuwait City is the capital of <mask>.",
+   "Kuwait",
+   "Kuwait",
+   "Lithuania",
+   "Kuwait",
+   "Kuwait",
+   "Kuwait"
+  ],
+  [
+   "Port Louis is the capital of <mask>.",
+   "Mauritius",
+   "Mauritius",
+   "Finland",
+   "Mauritius",
+   "Mauritius",
+   "Mauritius"
+  ],
+  [
+   "Accra is the capital of <mask>.",
+   "Ghana",
+   "Ghana",
+   "Ghana",
+   "Turkey",
+   "Ghana",
+   "Ghana"
+  ],
+  [
+   "Minsk is the capital of <mask>.",
+   "Belarus",
+   "Belarus",
+   "Ethiopia",
+   "Afghanistan",
+   "Gabon",
+   "Austria"
+  ],
+  [
+   "Des Moines is the capital of <mask>.",
+   "Iowa",
+   "Iowa",
+   "Iowa",
+   "Zimbabwe",
+   "Iowa",
+   "Iowa"
+  ],
+  [
+   "Baton Rouge is the capital of <mask>.",
+   "Louisiana",
+   "Louisiana",
+   "Zimbabwe",
+   "Louisiana",
+   "Louisiana",
+   "Louisiana"
+  ],
+  [
+   "Nur-Sultan is the capital of <mask>.",
+   "Kazakhstan",
+   "Kazakhstan",
+   "Kazakhstan",
+   "Norway",
+   "Jordan",
+   "Iowa"
+  ],
+  [
+   "Wiesbaden is the capital of <mask>.",
+   "Hesse",
+   "Hesse",
+   "Mexico",
+   "Germany",
+   "Iowa",
+   "Iowa"
+  ],
+  [
+   "Dijon is the capital of <mask>.",
+   "Burgundy",
+   "Burgundy",
+   "Philippines",
+   "Azerbaijan",
+   "Manitoba",
+   "Azerbaijan"
+  ],
+  [
+   "Oklahoma City is the capital of <mask>.",
+   "Oklahoma",
+   "Oklahoma",
+   "Oklahoma",
+   "Oklahoma",
+   "Manitoba",
+   "Oklahoma"
+  ],
+  [
+   "Little Rock is the capital of <mask>.",
+   "Arkansas",
+   "Arkansas",
+   "California",
+   "Azerbaijan",
+   "Arkansas",
+   "Arkansas"
+  ],
+  [
+   "N'Djamena is the capital of <mask>.",
+   "Chad",
+   "Chad",
+   "Massachusetts",
+   "Libya",
+   "Algeria",
+   "Libya"
+  ],
+  [
+   "Amman is the capital of <mask>.",
+   "Jordan",
+   "Jordan",
+   "Jordan",
+   "Barbados",
+   "Jordan",
+   "Yemen"
+  ],
+  [
+   "Bridgetown is the capital of <mask>.",
+   "Barbados",
+   "Barbados",
+   "Lebanon",
+   "Barbados",
+   "Benin",
+   "Lebanon"
+  ],
+  [
+   "Potsdam is the capital of <mask>.",
+   "Brandenburg",
+   "Brandenburg",
+   "Venezuela",
+   "Venezuela",
+   "Tajikistan",
+   "Croatia"
+  ],
+  [
+   "Antananarivo is the capital of <mask>.",
+   "Madagascar",
+   "Madagascar",
+   "Massachusetts",
+   "Ecuador",
+   "Madagascar",
+   "Libya"
+  ],
+  [
+   "Bamako is the capital of <mask>.",
+   "Mali",
+   "Mali",
+   "California",
+   "Portugal",
+   "India",
+   "India"
+  ],
+  [
+   "Suva is the capital of <mask>.",
+   "Fiji",
+   "Fiji",
+   "Ecuador",
+   "Ecuador",
+   "Fiji",
+   "Laos"
+  ],
+  [
+   "Sana'a is the capital of <mask>.",
+   "Yemen",
+   "Yemen",
+   "Yemen",
+   "Nicaragua",
+   "Yemen",
+   "Brazil"
+  ],
+  [
+   "Bandar Seri Begawan is the capital of <mask>.",
+   "Brunei",
+   "Brunei",
+   "Malaysia",
+   "Nicaragua",
+   "Malaysia",
+   "Liberia"
+  ],
+  [
+   "Libreville is the capital of <mask>.",
+   "Gabon",
+   "Gabon",
+   "Spain",
+   "Germany",
+   "Gabon",
+   "Spain"
+  ],
+  [
+   "Nuuk is the capital of <mask>.",
+   "Greenland",
+   "Greenland",
+   "Bangladesh",
+   "Zimbabwe",
+   "Zambia",
+   "India"
+  ],
+  [
+   "Hartford is the capital of <mask>.",
+   "Connecticut",
+   "Connecticut",
+   "Scotland",
+   "Victoria",
+   "Tajikistan",
+   "Connecticut"
+  ],
+  [
+   "Lima is the capital of <mask>.",
+   "Peru",
+   "Peru",
+   "Catalonia",
+   "Guatemala",
+   "Tajikistan",
+   "Ghana"
+  ],
+  [
+   "Conakry is the capital of <mask>.",
+   "Guinea",
+   "Guinea",
+   "Ecuador",
+   "Ecuador",
+   "Gabon",
+   "Ghana"
+  ],
+  [
+   "Juneau is the capital of <mask>.",
+   "Alaska",
+   "Alaska",
+   "Mozambique",
+   "Iraq",
+   "Mozambique",
+   "Alaska"
+  ],
+  [
+   "Belmopan is the capital of <mask>.",
+   "Belize",
+   "Belize",
+   "California",
+   "Zambia",
+   "Belize",
+   "California"
+  ],
+  [
+   "Sacramento is the capital of <mask>.",
+   "California",
+   "California",
+   "California",
+   "Victoria",
+   "Tajikistan",
+   "California"
+  ],
+  [
+   "Kigali is the capital of <mask>.",
+   "Rwanda",
+   "Rwanda",
+   "Indonesia",
+   "Uzbekistan",
+   "Rwanda",
+   "Fiji"
+  ],
+  [
+   "Brussels is the capital of <mask>.",
+   "Belgium",
+   "Belgium",
+   "Belgium",
+   "Ecuador",
+   "Bavaria",
+   "Yemen"
+  ],
+  [
+   "Thimphu is the capital of <mask>.",
+   "Bhutan",
+   "Bhutan",
+   "Bangladesh",
+   "Portugal",
+   "Bhutan",
+   "Laos"
+  ],
+  [
+   "Nashville is the capital of <mask>.",
+   "Tennessee",
+   "Tennessee",
+   "Taiwan",
+   "Tennessee",
+   "Bangladesh",
+   "Nepal"
+  ],
+  [
+   "Austin is the capital of <mask>.",
+   "Texas",
+   "Texas",
+   "Texas",
+   "Iraq",
+   "Tajikistan",
+   "Texas"
+  ],
+  [
+   "Muscat is the capital of <mask>.",
+   "Oman",
+   "Oman",
+   "Pakistan",
+   "Tanzania",
+   "Pakistan",
+   "Tanzania"
+  ],
+  [
+   "Tbilisi is the capital of <mask>.",
+   "Georgia",
+   "Georgia",
+   "Bangladesh",
+   "Georgia",
+   "Bangladesh",
+   "Georgia"
+  ],
+  [
+   "Santiago de Compostela is the capital of <mask>.",
+   "Galicia",
+   "Galicia",
+   "Ontario",
+   "Victoria",
+   "Estonia",
+   "Chad"
+  ]
+ ],
+ "length_only": {
+  "ur|ur_deva|longer_first": 48.9,
+  "ur|ur_deva|shorter_first": 35.5,
+  "ur|ur_roman|longer_first": 30.1,
+  "ur|ur_roman|shorter_first": 21.5,
+  "ur_deva|ur_roman|longer_first": 36.9,
+  "ur_deva|ur_roman|shorter_first": 23.9
+ },
+ "tok_per_word": {
+  "en": 1.3,
+  "ur": 1.6,
+  "ur_deva": 2.45,
+  "ur_roman": 1.69,
+  "ur_roman_p": 2.15,
+  "hi": 1.91
+ }
+}

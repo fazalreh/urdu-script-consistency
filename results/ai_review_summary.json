@@ -1,0 +1,54 @@
+{
+ "prompts": {
+  "devanagari": {
+   "yes": 24,
+   "no": 3,
+   "unsure": 0
+  },
+  "roman": {
+   "yes": 22,
+   "no": 5,
+   "unsure": 0
+  },
+  "phonetic": {
+   "yes": 17,
+   "no": 9,
+   "unsure": 1
+  },
+  "urdu_matches_english": {
+   "yes": 25,
+   "no": 2,
+   "unsure": 0
+  }
+ },
+ "entities": {
+  "devanagari": {
+   "yes": 88,
+   "no": 8,
+   "unsure": 4
+  },
+  "roman": {
+   "yes": 93,
+   "no": 7,
+   "unsure": 0
+  },
+  "phonetic": {
+   "yes": 87,
+   "no": 10,
+   "unsure": 3
+  },
+  "split_names_roman": 7,
+  "phonetic_no_sound_or_vowel": 10
+ },
+ "links": {
+  "suspected_wrong": {
+   "yes": 0,
+   "no": 31
+  },
+  "control": {
+   "yes": 31,
+   "no": 0
+  }
+ },
+ "note": "AI review, not independent and not blind; not a native-speaker review"
+}

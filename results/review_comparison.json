@@ -1,0 +1,257 @@
+{
+ "sheets": [
+  "Instructions",
+  "1 Prompts",
+  "2 Entities",
+  "3 Links"
+ ],
+ "changed_source_cells": [],
+ "bad_answers": [],
+ "no_without_comment": [],
+ "1 Prompts|devanagari": {
+  "blind": {
+   "yes": 26,
+   "no": 1
+  },
+  "nonblind": {
+   "yes": 24,
+   "no": 3
+  },
+  "agreement_kappa": [
+   0.852,
+   -0.059
+  ],
+  "both_no": [],
+  "only_blind_no": [
+   16
+  ],
+  "only_nonblind_no": [
+   2,
+   8,
+   23
+  ]
+ },
+ "1 Prompts|roman": {
+  "blind": {
+   "yes": 27
+  },
+  "nonblind": {
+   "no": 5,
+   "yes": 22
+  },
+  "agreement_kappa": [
+   0.815,
+   0.0
+  ],
+  "both_no": [],
+  "only_blind_no": [],
+  "only_nonblind_no": [
+   1,
+   2,
+   8,
+   15,
+   23
+  ]
+ },
+ "1 Prompts|phonetic": {
+  "blind": {
+   "yes": 26,
+   "no": 1
+  },
+  "nonblind": {
+   "yes": 17,
+   "no": 9,
+   "unsure": 1
+  },
+  "agreement_kappa": [
+   0.63,
+   0.029
+  ],
+  "both_no": [],
+  "only_blind_no": [
+   16
+  ],
+  "only_nonblind_no": [
+   2,
+   4,
+   6,
+   8,
+   9,
+   11,
+   13,
+   17,
+   25
+  ]
+ },
+ "1 Prompts|urdu_matches_english": {
+  "blind": {
+   "yes": 26,
+   "no": 1
+  },
+  "nonblind": {
+   "yes": 25,
+   "no": 2
+  },
+  "agreement_kappa": [
+   0.963,
+   0.649
+  ],
+  "both_no": [
+   8
+  ],
+  "only_blind_no": [],
+  "only_nonblind_no": [
+   18
+  ]
+ },
+ "2 Entities|devanagari": {
+  "blind": {
+   "no": 6,
+   "yes": 94
+  },
+  "nonblind": {
+   "no": 8,
+   "yes": 88,
+   "unsure": 4
+  },
+  "agreement_kappa": [
+   0.85,
+   0.107
+  ],
+  "both_no": [
+   1
+  ],
+  "only_blind_no": [
+   11,
+   22,
+   38,
+   56,
+   69
+  ],
+  "only_nonblind_no": [
+   7,
+   15,
+   24,
+   27,
+   42,
+   52,
+   74
+  ]
+ },
+ "2 Entities|roman": {
+  "blind": {
+   "yes": 100
+  },
+  "nonblind": {
+   "yes": 93,
+   "no": 7
+  },
+  "agreement_kappa": [
+   0.93,
+   0.0
+  ],
+  "both_no": [],
+  "only_blind_no": [],
+  "only_nonblind_no": [
+   7,
+   15,
+   24,
+   27,
+   42,
+   52,
+   74
+  ]
+ },
+ "2 Entities|phonetic": {
+  "blind": {
+   "no": 7,
+   "yes": 93
+  },
+  "nonblind": {
+   "no": 10,
+   "yes": 87,
+   "unsure": 3
+  },
+  "agreement_kappa": [
+   0.87,
+   0.293
+  ],
+  "both_no": [
+   1,
+   38,
+   61
+  ],
+  "only_blind_no": [
+   11,
+   22,
+   56,
+   69
+  ],
+  "only_nonblind_no": [
+   15,
+   23,
+   34,
+   59,
+   65,
+   67,
+   95
+  ]
+ },
+ "3 Links|same": {
+  "blind": {
+   "yes": 31,
+   "no": 31
+  },
+  "nonblind": {
+   "yes": 31,
+   "no": 31
+  },
+  "agreement_kappa": [
+   1.0,
+   1.0
+  ],
+  "both_no": [
+   2,
+   3,
+   5,
+   7,
+   9,
+   10,
+   11,
+   12,
+   14,
+   15,
+   18,
+   22,
+   24,
+   26,
+   27,
+   30,
+   33,
+   34,
+   35,
+   36,
+   37,
+   41,
+   43,
+   45,
+   49,
+   50,
+   54,
+   55,
+   56,
+   58,
+   59
+  ],
+  "only_blind_no": [],
+  "only_nonblind_no": []
+ },
+ "links_vs_key": {
+  "suspected_wrong": {
+   "no": 31
+  },
+  "control": {
+   "yes": 31
+  }
+ }
+}

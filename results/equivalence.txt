@@ -1,0 +1,4 @@
+ur
+sentences 100 queries 10 max |diff| 2.384185791015625e-06 rankings identical
+ur_roman
+sentences 100 queries 10 max |diff| 3.814697265625e-06 rankings identical

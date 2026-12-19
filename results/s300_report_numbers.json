@@ -1,0 +1,1648 @@
+{
+ "n": 299,
+ "n_all": 300,
+ "nrel": 13,
+ "rel_top": [
+  [
+   "X maintains diplomatic relations with <mask>.",
+   107
+  ],
+  [
+   "X and <mask> are twin cities.",
+   76
+  ],
+  [
+   "X shares border with <mask>.",
+   47
+  ]
+ ],
+ "wrong": {
+  "pairs": 31,
+  "rows": 291,
+  "cells": 450,
+  "gold": 0,
+  "rel": {
+   "[X] shares border with <mask>.": 291
+  },
+  "in_sample": 33
+ },
+ "floor": 0.16635234352907463,
+ "acc_chance": 0.10559271646228167,
+ "acc": {
+  "mean|en": {
+   "mean": 39.1,
+   "fact": [
+    33.4,
+    44.8
+   ],
+   "rel": [
+    23.4,
+    74.0
+   ]
+  },
+  "mean|ur": {
+   "mean": 10.7,
+   "fact": [
+    7.4,
+    14.4
+   ],
+   "rel": [
+    7.9,
+    17.1
+   ]
+  },
+  "mean|hi": {
+   "mean": 8.7,
+   "fact": [
+    5.7,
+    12.0
+   ],
+   "rel": [
+    6.9,
+    13.0
+   ]
+  },
+  "mean|ur_deva": {
+   "mean": 12.4,
+   "fact": [
+    8.7,
+    16.1
+   ],
+   "rel": [
+    9.8,
+    18.1
+   ]
+  },
+  "mean|ur_roman": {
+   "mean": 17.7,
+   "fact": [
+    13.4,
+    22.1
+   ],
+   "rel": [
+    8.3,
+    24.9
+   ]
+  },
+  "mean|ur_roman_p": {
+   "mean": 10.0,
+   "fact": [
+    6.7,
+    13.7
+   ],
+   "rel": [
+    7.3,
+    16.0
+   ]
+  },
+  "sum|en": {
+   "mean": 45.2,
+   "fact": [
+    39.5,
+    50.8
+   ],
+   "rel": [
+    29.1,
+    84.6
+   ]
+  },
+  "sum|ur": {
+   "mean": 15.4,
+   "fact": [
+    11.4,
+    19.4
+   ],
+   "rel": [
+    7.9,
+    25.9
+   ]
+  },
+  "sum|hi": {
+   "mean": 21.4,
+   "fact": [
+    17.1,
+    26.1
+   ],
+   "rel": [
+    11.9,
+    30.2
+   ]
+  },
+  "sum|ur_deva": {
+   "mean": 26.4,
+   "fact": [
+    21.4,
+    31.8
+   ],
+   "rel": [
+    19.8,
+    35.7
+   ]
+  },
+  "sum|ur_roman": {
+   "mean": 21.1,
+   "fact": [
+    16.7,
+    25.8
+   ],
+   "rel": [
+    12.4,
+    30.8
+   ]
+  },
+  "sum|ur_roman_p": {
+   "mean": 10.0,
+   "fact": [
+    6.7,
+    13.4
+   ],
+   "rel": [
+    6.5,
+    20.2
+   ]
+  },
+  "candmean|en": {
+   "mean": 39.8,
+   "fact": [
+    34.1,
+    45.5
+   ],
+   "rel": [
+    23.1,
+    75.7
+   ]
+  },
+  "candmean|ur": {
+   "mean": 9.0,
+   "fact": [
+    6.0,
+    12.4
+   ],
+   "rel": [
+    6.1,
+    13.3
+   ]
+  },
+  "candmean|hi": {
+   "mean": 9.4,
+   "fact": [
+    6.4,
+    12.7
+   ],
+   "rel": [
+    6.4,
+    16.2
+   ]
+  },
+  "candmean|ur_deva": {
+   "mean": 11.4,
+   "fact": [
+    8.0,
+    15.1
+   ],
+   "rel": [
+    9.0,
+    17.1
+   ]
+  },
+  "candmean|ur_roman": {
+   "mean": 19.4,
+   "fact": [
+    15.1,
+    24.1
+   ],
+   "rel": [
+    9.6,
+    29.1
+   ]
+  },
+  "candmean|ur_roman_p": {
+   "mean": 9.0,
+   "fact": [
+    6.0,
+    12.4
+   ],
+   "rel": [
+    7.4,
+    13.7
+   ]
+  }
+ },
+ "rc": {
+  "mean|ur|ur_deva": {
+   "mean": 33.4,
+   "fact": [
+    29.6,
+    37.2
+   ],
+   "rel": [
+    30.1,
+    36.5
+   ]
+  },
+  "mean|ur|ur_roman": {
+   "mean": 18.5,
+   "fact": [
+    15.7,
+    21.6
+   ],
+   "rel": [
+    14.6,
+    27.6
+   ]
+  },
+  "mean|ur|ur_roman_p": {
+   "mean": 20.2,
+   "fact": [
+    17.3,
+    23.2
+   ],
+   "rel": [
+    15.6,
+    31.4
+   ]
+  },
+  "mean|ur_deva|ur_roman": {
+   "mean": 12.0,
+   "fact": [
+    9.8,
+    14.2
+   ],
+   "rel": [
+    9.0,
+    19.0
+   ]
+  },
+  "mean|ur_deva|hi": {
+   "mean": 52.7,
+   "fact": [
+    48.5,
+    56.9
+   ],
+   "rel": [
+    41.4,
+    57.2
+   ]
+  },
+  "mean|ur|hi": {
+   "mean": 29.6,
+   "fact": [
+    26.1,
+    33.3
+   ],
+   "rel": [
+    23.7,
+    39.0
+   ]
+  },
+  "mean|en|ur": {
+   "mean": 15.2,
+   "fact": [
+    12.7,
+    17.9
+   ],
+   "rel": [
+    12.2,
+    21.3
+   ]
+  },
+  "mean|en|ur_deva": {
+   "mean": 15.8,
+   "fact": [
+    13.2,
+    18.6
+   ],
+   "rel": [
+    13.3,
+    19.6
+   ]
+  },
+  "mean|en|ur_roman": {
+   "mean": 35.2,
+   "fact": [
+    31.5,
+    39.1
+   ],
+   "rel": [
+    22.9,
+    46.9
+   ]
+  },
+  "mean|en|ur_roman_p": {
+   "mean": 19.3,
+   "fact": [
+    16.3,
+    22.4
+   ],
+   "rel": [
+    14.9,
+    23.4
+   ]
+  },
+  "mean|en|hi": {
+   "mean": 13.2,
+   "fact": [
+    11.0,
+    15.6
+   ],
+   "rel": [
+    11.9,
+    16.1
+   ]
+  },
+  "mean|ur_deva|ur_roman_p": {
+   "mean": 15.6,
+   "fact": [
+    13.1,
+    18.3
+   ],
+   "rel": [
+    13.0,
+    20.3
+   ]
+  },
+  "sum|ur|ur_deva": {
+   "mean": 42.3,
+   "fact": [
+    38.4,
+    46.1
+   ],
+   "rel": [
+    34.3,
+    52.9
+   ]
+  },
+  "sum|ur|ur_roman": {
+   "mean": 35.7,
+   "fact": [
+    31.9,
+    39.3
+   ],
+   "rel": [
+    30.6,
+    42.5
+   ]
+  },
+  "sum|ur|ur_roman_p": {
+   "mean": 34.4,
+   "fact": [
+    30.7,
+    38.2
+   ],
+   "rel": [
+    29.4,
+    42.0
+   ]
+  },
+  "sum|ur_deva|ur_roman": {
+   "mean": 37.2,
+   "fact": [
+    33.3,
+    41.0
+   ],
+   "rel": [
+    31.2,
+    42.6
+   ]
+  },
+  "sum|ur_deva|hi": {
+   "mean": 48.0,
+   "fact": [
+    44.1,
+    52.0
+   ],
+   "rel": [
+    40.3,
+    53.4
+   ]
+  },
+  "sum|ur|hi": {
+   "mean": 40.8,
+   "fact": [
+    37.0,
+    44.6
+   ],
+   "rel": [
+    37.1,
+    50.1
+   ]
+  },
+  "sum|en|ur": {
+   "mean": 28.9,
+   "fact": [
+    25.3,
+    32.4
+   ],
+   "rel": [
+    23.4,
+    35.8
+   ]
+  },
+  "sum|en|ur_deva": {
+   "mean": 36.6,
+   "fact": [
+    32.7,
+    40.6
+   ],
+   "rel": [
+    29.1,
+    44.1
+   ]
+  },
+  "sum|en|ur_roman": {
+   "mean": 32.3,
+   "fact": [
+    28.5,
+    35.9
+   ],
+   "rel": [
+    23.8,
+    38.9
+   ]
+  },
+  "sum|en|ur_roman_p": {
+   "mean": 19.7,
+   "fact": [
+    16.6,
+    22.9
+   ],
+   "rel": [
+    16.3,
+    27.4
+   ]
+  },
+  "sum|en|hi": {
+   "mean": 30.0,
+   "fact": [
+    26.4,
+    33.6
+   ],
+   "rel": [
+    21.0,
+    39.3
+   ]
+  },
+  "sum|ur_deva|ur_roman_p": {
+   "mean": 32.1,
+   "fact": [
+    28.5,
+    35.9
+   ],
+   "rel": [
+    27.2,
+    47.7
+   ]
+  },
+  "candmean|ur|ur_deva": {
+   "mean": 29.6,
+   "fact": [
+    26.0,
+    33.0
+   ],
+   "rel": [
+    24.4,
+    32.7
+   ]
+  },
+  "candmean|ur|ur_roman": {
+   "mean": 16.0,
+   "fact": [
+    13.3,
+    18.7
+   ],
+   "rel": [
+    13.9,
+    21.7
+   ]
+  },
+  "candmean|ur|ur_roman_p": {
+   "mean": 18.5,
+   "fact": [
+    15.6,
+    21.6
+   ],
+   "rel": [
+    16.2,
+    23.8
+   ]
+  },
+  "candmean|ur_deva|ur_roman": {
+   "mean": 11.2,
+   "fact": [
+    9.2,
+    13.4
+   ],
+   "rel": [
+    8.8,
+    17.6
+   ]
+  },
+  "candmean|ur_deva|hi": {
+   "mean": 55.4,
+   "fact": [
+    51.2,
+    59.5
+   ],
+   "rel": [
+    43.7,
+    64.6
+   ]
+  },
+  "candmean|ur|hi": {
+   "mean": 27.7,
+   "fact": [
+    24.3,
+    31.2
+   ],
+   "rel": [
+    23.7,
+    34.0
+   ]
+  },
+  "candmean|en|ur": {
+   "mean": 13.1,
+   "fact": [
+    10.9,
+    15.3
+   ],
+   "rel": [
+    10.7,
+    17.8
+   ]
+  },
+  "candmean|en|ur_deva": {
+   "mean": 16.3,
+   "fact": [
+    13.6,
+    19.2
+   ],
+   "rel": [
+    11.8,
+    20.3
+   ]
+  },
+  "candmean|en|ur_roman": {
+   "mean": 41.5,
+   "fact": [
+    37.4,
+    45.6
+   ],
+   "rel": [
+    25.7,
+    56.9
+   ]
+  },
+  "candmean|en|ur_roman_p": {
+   "mean": 18.4,
+   "fact": [
+    15.6,
+    21.5
+   ],
+   "rel": [
+    14.6,
+    21.5
+   ]
+  },
+  "candmean|en|hi": {
+   "mean": 13.9,
+   "fact": [
+    11.5,
+    16.5
+   ],
+   "rel": [
+    11.3,
+    17.2
+   ]
+  },
+  "candmean|ur_deva|ur_roman_p": {
+   "mean": 16.6,
+   "fact": [
+    14.0,
+    19.2
+   ],
+   "rel": [
+    12.8,
+    21.2
+   ]
+  }
+ },
+ "rc_clean": {
+  "mean|ur|ur_deva": 34.0,
+  "mean|ur|ur_roman": 18.1,
+  "mean|ur|ur_roman_p": 20.6,
+  "mean|ur_deva|ur_roman": 12.3,
+  "mean|ur_deva|hi": 54.1,
+  "mean|ur|hi": 29.8,
+  "mean|en|ur": 14.1,
+  "mean|en|ur_deva": 16.0,
+  "mean|en|ur_roman": 36.6,
+  "mean|en|ur_roman_p": 19.2,
+  "mean|en|hi": 13.3,
+  "mean|ur_deva|ur_roman_p": 16.5,
+  "sum|ur|ur_deva": 41.3,
+  "sum|ur|ur_roman": 34.0,
+  "sum|ur|ur_roman_p": 34.4,
+  "sum|ur_deva|ur_roman": 36.5,
+  "sum|ur_deva|hi": 48.2,
+  "sum|ur|hi": 39.5,
+  "sum|en|ur": 29.8,
+  "sum|en|ur_deva": 37.3,
+  "sum|en|ur_roman": 33.0,
+  "sum|en|ur_roman_p": 20.8,
+  "sum|en|hi": 31.5,
+  "sum|ur_deva|ur_roman_p": 31.3,
+  "candmean|ur|ur_deva": 30.0,
+  "candmean|ur|ur_roman": 16.2,
+  "candmean|ur|ur_roman_p": 19.0,
+  "candmean|ur_deva|ur_roman": 11.4,
+  "candmean|ur_deva|hi": 57.3,
+  "candmean|ur|hi": 27.8,
+  "candmean|en|ur": 12.0,
+  "candmean|en|ur_deva": 16.2,
+  "candmean|en|ur_roman": 42.7,
+  "candmean|en|ur_roman_p": 18.8,
+  "candmean|en|hi": 13.4,
+  "candmean|ur_deva|ur_roman_p": 17.4
+ },
+ "rc_minus_floor": {
+  "mean|ur|ur_deva": {
+   "mean": 16.7,
+   "fact": [
+    13.0,
+    20.6
+   ],
+   "rel": [
+    11.4,
+    20.0
+   ]
+  },
+  "mean|ur|ur_roman": {
+   "mean": 1.9,
+   "fact": [
+    -1.0,
+    5.0
+   ],
+   "rel": [
+    -2.5,
+    10.2
+   ]
+  },
+  "mean|ur|ur_roman_p": {
+   "mean": 3.5,
+   "fact": [
+    0.7,
+    6.5
+   ],
+   "rel": [
+    -0.3,
+    11.8
+   ]
+  },
+  "mean|ur_deva|ur_roman": {
+   "mean": -4.7,
+   "fact": [
+    -6.7,
+    -2.5
+   ],
+   "rel": [
+    -7.0,
+    0.7
+   ]
+  },
+  "mean|ur_deva|hi": {
+   "mean": 36.0,
+   "fact": [
+    31.8,
+    40.3
+   ],
+   "rel": [
+    22.4,
+    41.1
+   ]
+  },
+  "mean|ur|hi": {
+   "mean": 13.0,
+   "fact": [
+    9.7,
+    16.6
+   ],
+   "rel": [
+    7.8,
+    20.0
+   ]
+  },
+  "mean|en|ur": {
+   "mean": -1.4,
+   "fact": [
+    -3.9,
+    1.3
+   ],
+   "rel": [
+    -5.2,
+    3.9
+   ]
+  },
+  "mean|en|ur_deva": {
+   "mean": -0.9,
+   "fact": [
+    -3.3,
+    1.9
+   ],
+   "rel": [
+    -4.1,
+    2.2
+   ]
+  },
+  "mean|en|ur_roman": {
+   "mean": 18.6,
+   "fact": [
+    14.9,
+    22.5
+   ],
+   "rel": [
+    5.8,
+    30.0
+   ]
+  },
+  "mean|en|ur_roman_p": {
+   "mean": 2.7,
+   "fact": [
+    -0.3,
+    5.8
+   ],
+   "rel": [
+    -2.3,
+    5.9
+   ]
+  },
+  "mean|en|hi": {
+   "mean": -3.5,
+   "fact": [
+    -5.7,
+    -1.1
+   ],
+   "rel": [
+    -5.4,
+    -1.6
+   ]
+  },
+  "mean|ur_deva|ur_roman_p": {
+   "mean": -1.1,
+   "fact": [
+    -3.5,
+    1.7
+   ],
+   "rel": [
+    -3.7,
+    2.3
+   ]
+  },
+  "sum|ur|ur_deva": {
+   "mean": 25.7,
+   "fact": [
+    21.8,
+    29.5
+   ],
+   "rel": [
+    17.5,
+    35.6
+   ]
+  },
+  "sum|ur|ur_roman": {
+   "mean": 19.1,
+   "fact": [
+    15.4,
+    22.7
+   ],
+   "rel": [
+    14.2,
+    24.6
+   ]
+  },
+  "sum|ur|ur_roman_p": {
+   "mean": 17.8,
+   "fact": [
+    14.2,
+    21.6
+   ],
+   "rel": [
+    13.3,
+    22.5
+   ]
+  },
+  "sum|ur_deva|ur_roman": {
+   "mean": 20.5,
+   "fact": [
+    16.7,
+    24.4
+   ],
+   "rel": [
+    13.3,
+    25.9
+   ]
+  },
+  "sum|ur_deva|hi": {
+   "mean": 31.4,
+   "fact": [
+    27.5,
+    35.4
+   ],
+   "rel": [
+    23.6,
+    35.0
+   ]
+  },
+  "sum|ur|hi": {
+   "mean": 24.2,
+   "fact": [
+    20.4,
+    27.9
+   ],
+   "rel": [
+    21.1,
+    31.6
+   ]
+  },
+  "sum|en|ur": {
+   "mean": 12.2,
+   "fact": [
+    8.7,
+    15.8
+   ],
+   "rel": [
+    7.1,
+    17.8
+   ]
+  },
+  "sum|en|ur_deva": {
+   "mean": 20.0,
+   "fact": [
+    16.1,
+    24.0
+   ],
+   "rel": [
+    12.5,
+    26.5
+   ]
+  },
+  "sum|en|ur_roman": {
+   "mean": 15.7,
+   "fact": [
+    11.9,
+    19.3
+   ],
+   "rel": [
+    7.0,
+    21.8
+   ]
+  },
+  "sum|en|ur_roman_p": {
+   "mean": 3.1,
+   "fact": [
+    0.0,
+    6.1
+   ],
+   "rel": [
+    0.3,
+    7.8
+   ]
+  },
+  "sum|en|hi": {
+   "mean": 13.3,
+   "fact": [
+    9.9,
+    16.9
+   ],
+   "rel": [
+    5.1,
+    22.0
+   ]
+  },
+  "sum|ur_deva|ur_roman_p": {
+   "mean": 15.5,
+   "fact": [
+    11.9,
+    19.1
+   ],
+   "rel": [
+    11.3,
+    28.2
+   ]
+  },
+  "candmean|ur|ur_deva": {
+   "mean": 12.9,
+   "fact": [
+    9.3,
+    16.5
+   ],
+   "rel": [
+    6.0,
+    16.0
+   ]
+  },
+  "candmean|ur|ur_roman": {
+   "mean": -0.7,
+   "fact": [
+    -3.4,
+    2.1
+   ],
+   "rel": [
+    -3.7,
+    4.4
+   ]
+  },
+  "candmean|ur|ur_roman_p": {
+   "mean": 1.9,
+   "fact": [
+    -0.9,
+    4.9
+   ],
+   "rel": [
+    -0.2,
+    5.1
+   ]
+  },
+  "candmean|ur_deva|ur_roman": {
+   "mean": -5.4,
+   "fact": [
+    -7.4,
+    -3.3
+   ],
+   "rel": [
+    -7.7,
+    -0.3
+   ]
+  },
+  "candmean|ur_deva|hi": {
+   "mean": 38.7,
+   "fact": [
+    34.5,
+    42.9
+   ],
+   "rel": [
+    26.6,
+    48.0
+   ]
+  },
+  "candmean|ur|hi": {
+   "mean": 11.0,
+   "fact": [
+    7.7,
+    14.5
+   ],
+   "rel": [
+    7.4,
+    15.6
+   ]
+  },
+  "candmean|en|ur": {
+   "mean": -3.6,
+   "fact": [
+    -5.7,
+    -1.3
+   ],
+   "rel": [
+    -7.4,
+    0.8
+   ]
+  },
+  "candmean|en|ur_deva": {
+   "mean": -0.3,
+   "fact": [
+    -3.1,
+    2.6
+   ],
+   "rel": [
+    -5.5,
+    3.5
+   ]
+  },
+  "candmean|en|ur_roman": {
+   "mean": 24.8,
+   "fact": [
+    20.9,
+    29.0
+   ],
+   "rel": [
+    9.0,
+    39.6
+   ]
+  },
+  "candmean|en|ur_roman_p": {
+   "mean": 1.8,
+   "fact": [
+    -1.0,
+    4.9
+   ],
+   "rel": [
+    -2.8,
+    4.2
+   ]
+  },
+  "candmean|en|hi": {
+   "mean": -2.7,
+   "fact": [
+    -5.2,
+    -0.1
+   ],
+   "rel": [
+    -6.8,
+    0.4
+   ]
+  },
+  "candmean|ur_deva|ur_roman_p": {
+   "mean": -0.1,
+   "fact": [
+    -2.7,
+    2.7
+   ],
+   "rel": [
+    -4.1,
+    4.0
+   ]
+  }
+ },
+ "d_rc_en": {
+  "mean|ur_roman-ur": {
+   "mean": 20.0,
+   "fact": [
+    15.2,
+    24.8
+   ],
+   "rel": [
+    4.2,
+    32.3
+   ]
+  },
+  "mean|ur_roman_p-ur_roman": {
+   "mean": -15.9,
+   "fact": [
+    -20.2,
+    -11.5
+   ],
+   "rel": [
+    -25.1,
+    -5.5
+   ]
+  },
+  "mean|ur_roman_p-ur": {
+   "mean": 4.1,
+   "fact": [
+    0.3,
+    7.9
+   ],
+   "rel": [
+    -1.9,
+    7.5
+   ]
+  },
+  "mean|ur_deva-ur": {
+   "mean": 0.6,
+   "fact": [
+    -2.7,
+    3.9
+   ],
+   "rel": [
+    -2.8,
+    2.5
+   ]
+  },
+  "mean|ur_deva-ur_roman": {
+   "mean": -19.4,
+   "fact": [
+    -24.4,
+    -14.5
+   ],
+   "rel": [
+    -32.0,
+    -6.0
+   ]
+  },
+  "sum|ur_roman-ur": {
+   "mean": 3.4,
+   "fact": [
+    -1.3,
+    8.4
+   ],
+   "rel": [
+    -9.5,
+    9.5
+   ]
+  },
+  "sum|ur_roman_p-ur_roman": {
+   "mean": -12.6,
+   "fact": [
+    -17.2,
+    -8.1
+   ],
+   "rel": [
+    -17.7,
+    -3.1
+   ]
+  },
+  "sum|ur_roman_p-ur": {
+   "mean": -9.2,
+   "fact": [
+    -13.0,
+    -5.0
+   ],
+   "rel": [
+    -14.7,
+    -2.1
+   ]
+  },
+  "sum|ur_deva-ur": {
+   "mean": 7.8,
+   "fact": [
+    3.1,
+    12.5
+   ],
+   "rel": [
+    3.9,
+    10.6
+   ]
+  },
+  "sum|ur_deva-ur_roman": {
+   "mean": 4.3,
+   "fact": [
+    -0.8,
+    9.3
+   ],
+   "rel": [
+    -2.6,
+    16.5
+   ]
+  },
+  "candmean|ur_roman-ur": {
+   "mean": 28.4,
+   "fact": [
+    23.7,
+    33.2
+   ],
+   "rel": [
+    10.6,
+    43.9
+   ]
+  },
+  "candmean|ur_roman_p-ur_roman": {
+   "mean": -23.1,
+   "fact": [
+    -27.5,
+    -18.7
+   ],
+   "rel": [
+    -36.1,
+    -10.6
+   ]
+  },
+  "candmean|ur_roman_p-ur": {
+   "mean": 5.3,
+   "fact": [
+    1.9,
+    8.9
+   ],
+   "rel": [
+    -0.4,
+    8.2
+   ]
+  },
+  "candmean|ur_deva-ur": {
+   "mean": 3.2,
+   "fact": [
+    0.1,
+    6.5
+   ],
+   "rel": [
+    -0.9,
+    7.3
+   ]
+  },
+  "candmean|ur_deva-ur_roman": {
+   "mean": -25.2,
+   "fact": [
+    -30.3,
+    -20.0
+   ],
+   "rel": [
+    -43.5,
+    -9.3
+   ]
+  }
+ },
+ "d_acc": {
+  "mean|ur_roman-ur": {
+   "mean": 7.0,
+   "fact": [
+    1.3,
+    12.7
+   ],
+   "rel": [
+    -5.8,
+    15.1
+   ]
+  },
+  "mean|ur_deva-ur": {
+   "mean": 1.7,
+   "fact": [
+    -2.3,
+    6.0
+   ],
+   "rel": [
+    0.0,
+    2.8
+   ]
+  },
+  "mean|ur_roman_p-ur_roman": {
+   "mean": -7.7,
+   "fact": [
+    -12.7,
+    -2.7
+   ],
+   "rel": [
+    -15.1,
+    4.0
+   ]
+  },
+  "sum|ur_roman-ur": {
+   "mean": 5.7,
+   "fact": [
+    -0.3,
+    11.7
+   ],
+   "rel": [
+    -6.5,
+    12.8
+   ]
+  },
+  "sum|ur_deva-ur": {
+   "mean": 11.0,
+   "fact": [
+    5.4,
+    17.1
+   ],
+   "rel": [
+    7.0,
+    14.7
+   ]
+  },
+  "sum|ur_roman_p-ur_roman": {
+   "mean": -11.0,
+   "fact": [
+    -16.7,
+    -5.7
+   ],
+   "rel": [
+    -18.2,
+    -1.6
+   ]
+  },
+  "candmean|ur_roman-ur": {
+   "mean": 10.4,
+   "fact": [
+    5.0,
+    16.1
+   ],
+   "rel": [
+    -1.7,
+    20.6
+   ]
+  },
+  "candmean|ur_deva-ur": {
+   "mean": 2.3,
+   "fact": [
+    -1.7,
+    6.7
+   ],
+   "rel": [
+    0.0,
+    6.4
+   ]
+  },
+  "candmean|ur_roman_p-ur_roman": {
+   "mean": -10.4,
+   "fact": [
+    -15.7,
+    -5.4
+   ],
+   "rel": [
+    -17.9,
+    -0.7
+   ]
+  }
+ },
+ "sum_minus_mean": {
+  "ur|ur_deva": {
+   "mean": 8.9,
+   "fact": [
+    4.0,
+    14.1
+   ],
+   "rel": [
+    1.7,
+    20.2
+   ]
+  },
+  "ur|ur_roman": {
+   "mean": 17.2,
+   "fact": [
+    12.3,
+    21.8
+   ],
+   "rel": [
+    7.6,
+    23.4
+   ]
+  },
+  "ur|ur_roman_p": {
+   "mean": 14.3,
+   "fact": [
+    9.9,
+    18.6
+   ],
+   "rel": [
+    5.4,
+    20.0
+   ]
+  },
+  "ur_deva|ur_roman": {
+   "mean": 25.2,
+   "fact": [
+    20.5,
+    29.7
+   ],
+   "rel": [
+    13.4,
+    32.3
+   ]
+  },
+  "ur_deva|hi": {
+   "mean": -4.7,
+   "fact": [
+    -10.1,
+    1.0
+   ],
+   "rel": [
+    -10.7,
+    7.0
+   ]
+  },
+  "ur|hi": {
+   "mean": 11.2,
+   "fact": [
+    6.0,
+    16.2
+   ],
+   "rel": [
+    4.7,
+    19.4
+   ]
+  },
+  "en|ur": {
+   "mean": 13.7,
+   "fact": [
+    9.1,
+    18.0
+   ],
+   "rel": [
+    4.1,
+    22.1
+   ]
+  },
+  "en|ur_deva": {
+   "mean": 20.8,
+   "fact": [
+    16.5,
+    25.3
+   ],
+   "rel": [
+    12.9,
+    28.6
+   ]
+  },
+  "en|ur_roman": {
+   "mean": -2.9,
+   "fact": [
+    -7.3,
+    1.4
+   ],
+   "rel": [
+    -16.1,
+    7.3
+   ]
+  },
+  "en|ur_roman_p": {
+   "mean": 0.4,
+   "fact": [
+    -3.5,
+    4.3
+   ],
+   "rel": [
+    -3.4,
+    7.8
+   ]
+  },
+  "en|hi": {
+   "mean": 16.8,
+   "fact": [
+    12.4,
+    21.2
+   ],
+   "rel": [
+    7.6,
+    25.4
+   ]
+  },
+  "ur_deva|ur_roman_p": {
+   "mean": 16.6,
+   "fact": [
+    12.4,
+    20.8
+   ],
+   "rel": [
+    11.7,
+    29.1
+   ]
+  }
+ },
+ "acc_sum_minus_mean": {
+  "en": {
+   "mean": 6.0,
+   "fact": [
+    3.0,
+    9.0
+   ],
+   "rel": [
+    2.7,
+    11.9
+   ]
+  },
+  "ur": {
+   "mean": 4.7,
+   "fact": [
+    -1.0,
+    10.4
+   ],
+   "rel": [
+    -6.5,
+    16.3
+   ]
+  },
+  "hi": {
+   "mean": 12.7,
+   "fact": [
+    7.0,
+    18.4
+   ],
+   "rel": [
+    1.7,
+    20.9
+   ]
+  },
+  "ur_deva": {
+   "mean": 14.0,
+   "fact": [
+    7.7,
+    20.1
+   ],
+   "rel": [
+    4.6,
+    24.4
+   ]
+  },
+  "ur_roman": {
+   "mean": 3.3,
+   "fact": [
+    -1.3,
+    8.0
+   ],
+   "rel": [
+    -0.5,
+    11.6
+   ]
+  },
+  "ur_roman_p": {
+   "mean": 0.0,
+   "fact": [
+    -5.0,
+    5.0
+   ],
+   "rel": [
+    -6.8,
+    9.6
+   ]
+  }
+ },
+ "length_only": {
+  "ur|ur_deva": {
+   "longer_first": 47.6,
+   "shorter_first": 40.0
+  },
+  "ur|ur_roman": {
+   "longer_first": 26.5,
+   "shorter_first": 20.3
+  },
+  "ur|ur_roman_p": {
+   "longer_first": 42.5,
+   "shorter_first": 27.2
+  },
+  "ur_deva|ur_roman": {
+   "longer_first": 31.2,
+   "shorter_first": 23.1
+  },
+  "ur_deva|hi": {
+   "longer_first": 53.7,
+   "shorter_first": 55.9
+  },
+  "ur|hi": {
+   "longer_first": 39.6,
+   "shorter_first": 38.2
+  }
+ },
+ "lencorr": {
+  "mean|en": [
+   -0.58,
+   136
+  ],
+  "mean|ur": [
+   -0.53,
+   299
+  ],
+  "mean|hi": [
+   -0.54,
+   298
+  ],
+  "mean|ur_deva": [
+   -0.53,
+   299
+  ],
+  "mean|ur_roman": [
+   -0.58,
+   256
+  ],
+  "mean|ur_roman_p": [
+   -0.53,
+   299
+  ],
+  "sum|en": [
+   0.17,
+   136
+  ],
+  "sum|ur": [
+   0.67,
+   299
+  ],
+  "sum|hi": [
+   0.53,
+   298
+  ],
+  "sum|ur_deva": [
+   0.58,
+   299
+  ],
+  "sum|ur_roman": [
+   0.59,
+   256
+  ],
+  "sum|ur_roman_p": [
+   0.66,
+   299
+  ]
+ },
+ "ur_roman_cand_equal_en": 71.9,
+ "split_names": {
+  "cells": 802,
+  "pct": 2.7,
+  "rows": 710,
+  "gold": 65,
+  "pilot": 59
+ },
+ "mask_final": {
+  "en": 73.3,
+  "ur": 0.7
+ },
+ "repro17": {
+  "n": 500,
+  "en": [
+   42.0,
+   [
+    37.8,
+    46.4
+   ]
+  ],
+  "fr": [
+   24.4,
+   [
+    20.6,
+    28.2
+   ]
+  ],
+  "rankc": [
+   43.0,
+   [
+    39.8,
+    46.2
+   ]
+  ],
+  "floor": 16.7
+ }
+}

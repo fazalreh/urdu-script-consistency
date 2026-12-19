@@ -1,0 +1,10 @@
+# internal material, not part of the submission
+docs/
+report/final/backup_two_models.tex
+report/overleaf_upload.zip
+
+# Python and editor files
+__pycache__/
+*.pyc
+.venv/
+.vscode/

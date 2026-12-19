@@ -1,0 +1,336 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{arrows.meta,positioning}
+\newcommand{\repourl}{https://github.com/fazalreh/urdu-script-consistency}
+\newcommand{\arab}{\mbox{Ur-Arab}}
+\newcommand{\deva}{\mbox{Ur-Deva}}
+\newcommand{\rom}{\mbox{Ur-Rom}}
+\newcommand{\romp}{\mbox{Ur-RomP}}
+\begin{document}
+
+\title{Does Script Matter? Cross-Script Factual Consistency in Urdu}
+
+\author{\IEEEauthorblockN{Ayaan}
+\IEEEauthorblockA{Group 25, CS 5316\\27100308}
+\and
+\IEEEauthorblockN{Fazal Rehman}
+\IEEEauthorblockA{Group 25, CS 5316\\27100294}
+\and
+\IEEEauthorblockN{Mirza Asad Ullah}
+\IEEEauthorblockA{Group 25, CS 5316\\27100349}}
+
+\maketitle
+
+\begin{abstract}
+Multilingual language models often rank the answers to one factual question differently in different languages. In most language pairs the script changes together with the language, so the role of script is unclear. We hold the language fixed and vary only the script. We render all 3,070 Urdu facts of BMLAMA-53 in Perso-Arabic, Devanagari, and Roman script, plus a phonetic Roman control, and probe five models from three families. Because script changes the number of tokens, and the standard scoring rule depends on that number, we add two length controls: a calibrated scoring rule and a comparison of candidates with equal token counts. Three findings follow. First, changing the script alters rankings far more than rewording the prompt within one script, by 28 to 59 points of RankC. Second, Roman Urdu looks closer to English than standard Urdu in all five models under the standard rule. After calibration this advantage falls by about half in BLOOM and disappears in XGLM and Qwen2.5. Third, replacing customary Roman spelling with phonetic spelling lowers agreement with English in all five models under every scoring rule. The results suggest that shared spelling, not the Latin alphabet itself, links Roman Urdu to English.
+\end{abstract}
+
+\begin{IEEEkeywords}
+multilingual language models, factual consistency, Urdu, transliteration, tokenization, length bias
+\end{IEEEkeywords}
+
+\section{Introduction}
+People ask language models factual questions in many languages and expect the same answer. Qi et al.\ \cite{qi} showed that this expectation often fails. They introduced RankC, a measure of how similarly a model ranks the same candidate answers in two languages. They found that larger models are more accurate but not clearly more consistent, and that consistency correlates with the subword vocabulary two languages share.
+
+That correlation leaves a question open. English and Arabic, for example, differ in vocabulary, grammar, \emph{and} script. When rankings disagree, we cannot tell which difference is responsible. Urdu allows a cleaner comparison. It is normally written in Perso-Arabic script, is widely typed in Roman letters, and can be written in Devanagari, the script of the closely related Hindi. The words, the grammar, and the fact can stay the same while only the script changes.
+
+We therefore ask: \emph{does changing the script of Urdu, with facts and candidate answers fixed, change a multilingual model's factual rankings?} We test three hypotheses.
+\textbf{H1:} rankings of the same Urdu fact differ across scripts.
+\textbf{H2:} accuracy and agreement with English depend on the script.
+\textbf{H3:} part of this variation is associated with spelling, and so with the subwords that two versions can share.
+
+A naive comparison can mislead. A new script changes how many tokens a word has, and the standard scoring rule averages over tokens. An apparent script effect may then be a length effect. Our contributions are:
+\begin{itemize}
+\item a script-controlled version of BMLAMA-53 Urdu in three scripts, with a phonetic control that keeps the Latin alphabet but removes English-like spelling;
+\item two length controls for candidate ranking, which need no training and no gold labels;
+\item a rewording baseline that separates script effects from general prompt sensitivity;
+\item an evaluation of five models that shows which script effects survive these controls.
+\end{itemize}
+
+\section{Related Work}
+BMLAMA \cite{qi} provides aligned factual prompts and candidates, filtered from earlier resources including mLAMA \cite{kassner}. The mLAMA templates were machine translated, and Urdu is not listed among the languages whose templates were checked by native speakers \cite{kassner}.
+
+Script effects are an active topic. Transliteration did not improve consistency in a Bengali and Arabic case study \cite{ai}. IndicKLAR compares native, romanized, and code-mixed inputs for Indian languages \cite{klar}. Script match predicts knowledge transfer across languages in reasoning models \cite{bandarkar}. Roman Urdu outperformed standard Urdu in medical question answering \cite{umirage}. Two further results motivate our length controls. Token counts differ widely across languages \cite{petrov}, and the surface form of an answer affects its probability rank \cite{holtzman}. To our knowledge, RankC has not been applied to several script renderings of the same Urdu probes.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Latex, node distance=5mm,
+ box/.style={draw, rounded corners=2pt, align=center, minimum height=15.5mm, inner sep=3pt}]
+\node[box, text width=25mm, fill=gray!12] (src) {\textbf{Source}\\BMLAMA-53 Urdu\\3,070 facts};
+\node[box, text width=28mm, fill=blue!8, right=of src] (lex) {\textbf{1. Lexicon}\\1,007 word forms,\\one fixed reading each};
+\node[box, text width=31mm, fill=blue!8, right=of lex] (cond) {\textbf{2. Conditions}\\\arab, \deva,\\\rom, \romp};
+\node[box, text width=30mm, fill=orange!14, right=of cond] (score) {\textbf{3. Scoring}\\token losses $\rightarrow$ mean,\\sum, calibrated rule};
+\node[box, text width=32mm, fill=green!10, right=of score] (eval) {\textbf{4. Comparison}\\RankC, rewording\\baseline, equal length};
+\draw[->] (src) -- (lex);
+\draw[->] (lex) -- (cond);
+\draw[->] (cond) -- (score);
+\draw[->] (score) -- (eval);
+\end{tikzpicture}
+\caption{Script-controlled probing. Steps 1 and 2 change how the Urdu is written and keep facts and candidates fixed. Steps 3 and 4 separate the effect of script from the effects of token count and wording.}
+\label{fig:pipe}
+\end{figure*}
+
+\section{Methodology}
+Fig.~\ref{fig:pipe} shows our approach. It has four steps: convert the script, build the conditions, score the candidates, and compare the rankings.
+
+\subsection{Script Conversion With Fixed Content}
+Urdu spelling omits most short vowels, so a letter-by-letter converter must guess them. We avoid guessing at run time. The whole Urdu file contains only 1,007 distinct word forms, so we built one lexicon that gives each form a single Roman and a single Devanagari spelling. The same table converts prompts, subjects, and candidates. A second pass joins 17 names that Urdu writes as several words (\emph{Thai land} becomes \emph{Thailand}).
+
+The conversion preserves four properties in every row: row order, candidate order, the index of the correct answer, and a single mask slot. It also introduces no duplicate candidates. Any two versions of a fact thus have the same candidates at the same positions, and their rankings can be compared directly.
+
+\begin{table}[t]
+\caption{Conditions, Shown for One Fact}
+\label{tab:cond}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|p{0.71\columnwidth}|}
+\hline
+\textbf{Name} & \textbf{Description and example}\\
+\hline
+English & Reference: \emph{Edmonton is the capital of [Y].}\\
+\arab & Original Urdu in Perso-Arabic script\\
+\deva & The same Urdu words in Devanagari\\
+\rom & Customary Roman Urdu: \emph{Edmonton [Y] ka darulhukoomat hai.}\\
+\romp & Phonetic Roman control: \emph{edmantan [Y] kaa daarulhukoomat hai.}\\
+Hindi & Reference: natural Hindi from BMLAMA-53\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Conditions}
+Table~\ref{tab:cond} lists the conditions. \deva\ is not Hindi. It keeps Urdu vocabulary, such as \emph{darulhukoomat} for ``capital'' where Hindi uses \emph{rajdhani}. In \rom, most names have their usual Latin spelling, so 75\% of its candidates are identical to the English string. This creates a confound: \rom\ may agree with English because of its alphabet or because it copies English names.
+
+\romp\ is designed to separate the two. We generate it from \deva\ by fixed sound rules, so it uses the Latin alphabet but rarely matches English spelling (\emph{albartaa} for \emph{Alberta}). Only 3\% of its candidates are identical to English. Its subwords change accordingly. Across the three tokenizers we use, the Jaccard overlap with the English subwords is 0.57 to 0.61 for \rom\ but 0.04 to 0.10 for \romp, and below 0.01 for \arab\ and \deva. Comparing \rom\ with \romp\ changes the spelling while keeping the language and the alphabet.
+
+\subsection{Candidate Scoring}
+Let $x_{ij}$ be the prompt of fact $i$ filled with candidate $j$, with $T_{ij}$ tokens. A decoder model gives it the total loss $L_{ij}=-\sum_{t=1}^{T_{ij}}\log p(w_t\mid w_{<t})$. Candidates are ranked from the lowest score to the highest. The rule of Qi et al.\ is the \textbf{mean}, $L_{ij}/T_{ij}$. We compare it with the \textbf{sum}, $L_{ij}$, and with the \textbf{candidate mean}, the average loss over the candidate's own tokens.
+
+Neither of the first two rules is neutral to length, and script changes length. With the Qwen2.5 tokenizer, for example, a word takes 3.6 tokens on average in \arab, 5.9 in \deva, and 2.2 in \rom. Within a fact, the mean score correlates negatively with token count in every condition and model ($-0.20$ to $-0.61$), so this rule favors long candidates. The sum correlates positively ($0.20$ to $0.70$), so it favors short ones. The size of this bias differs between scripts, which is exactly the comparison we want to make.
+
+\textbf{Calibrated rule.} We therefore remove the part of the loss that token count predicts. For each condition $c$ and model, we estimate one slope from all facts:
+\begin{equation}
+\beta_c=\frac{\sum_{i,j}(T_{ij}-\bar T_i)(L_{ij}-\bar L_i)}{\sum_{i,j}(T_{ij}-\bar T_i)^2},\quad
+s_{ij}=L_{ij}-\beta_c T_{ij}, \label{eq:cal}
+\end{equation}
+where $\bar T_i$ and $\bar L_i$ are averages over the candidates of fact $i$. The slope is the typical cost of one extra token in that condition. The sum rule is the special case $\beta_c=0$. Estimating $\beta_c$ uses no correct answers, so it cannot leak gold labels. After calibration, the average correlation between score and token count lies between $-0.10$ and $0.03$ in all conditions.
+
+\subsection{Comparing Rankings}
+\textbf{RankC.} For fact $i$ with $N_i$ candidates, let $P@j$ be the share of candidates common to the two top-$j$ lists. Then \cite{qi}
+\begin{equation}
+\mathrm{RankC}=\frac{1}{|Q|}\sum_{i\in Q}\sum_{j=1}^{N_i}\frac{e^{N_i-j}}{\sum_{k=1}^{N_i}e^{N_i-k}}\,P@j .\label{eq:rankc}
+\end{equation}
+With ten candidates, the first position has 63\% of the weight. RankC does not start at zero. For independent random rankings $\mathbb{E}[P@j]=j/N_i$, which gives an exact \emph{random floor} of 17.1\% on our facts.
+
+\textbf{Rewording baseline.} Rankings can also change when a prompt is merely reworded. To measure this, we wrote one minimal rewording for each of the seven largest relations (2,888 facts) in \arab, \rom, and English, for example ``has a border with'' for ``shares border with.'' Candidates stay unchanged. If script did not matter, agreement across scripts would be close to agreement across rewordings.
+
+\textbf{Equal-length pairs.} Calibration assumes that length acts linearly. This control does not. For two script conditions $a$ and $b$, we keep only the candidate pairs $(j,k)$ of a fact for which $T_{ij}=T_{ik}$ in English, in $a$, \emph{and} in $b$. For such a pair, the mean, sum, and calibrated rules all give the same order, so the choice among them no longer matters. We then measure how often each condition orders the pair as English does. Chance is 50\%. Unlike RankC, this measure weights all positions equally.
+
+\textbf{Uncertainty.} We report paired 95\% percentile bootstrap intervals with 5,000 resamples. Facts of one relation share a template and are not independent, so we resample whole relations. These intervals are approximate, because at most 20 relations remain \cite{cameron}.
+
+\section{Experimental Setup}
+\textbf{Models.} We use BLOOM with 560M, 3B, and 7.1B parameters \cite{bloom}, XGLM-7.5B \cite{xglm}, and Qwen2.5-7B \cite{qwen}. The three families have different tokenizers and training corpora. All scores use 32-bit precision. Nothing is trained.
+
+\textbf{Data.} BMLAMA-53 (3,070 facts) is used for the script study. We exclude 34 facts with a single candidate, whose scores are trivially perfect, leaving 3,036. Random accuracy is 10.9\%. Three of the 27 templates (diplomatic relations, twin cities, and shared borders) cover 71\% of the rows.
+
+\textbf{Reproduction.} BMLAMA-17 (6,792 facts) has no Urdu and is used to check our pipeline. Accuracy in English / French is 43.1 / 24.9\% for BLOOM-560M (published: 42.2 / 25.9\%), 54.7 / 34.3\% for BLOOM-3B (54.7 / 34.6\%), and 55.6 / 33.0\% for BLOOM-7.1B (56.4 / 35.7\%). Most values are within one point. We did not identify the cause of the 2.7-point gap in French for the largest model. The first version of our scorer matches a direct computation of the authors' formula on 200 sentences to within $4\times10^{-6}$, and the final version reproduces its BLOOM-560M scores to within $2\times10^{-4}$.
+
+\textbf{Data audit.} Some English and Urdu candidates at the same position are different entities. For example, \emph{Greece} is paired with the Urdu word for \emph{Kansas} in 29 rows. We found 31 such pairs, in 291 of the 423 ``shares border'' rows. None is a correct answer, and comparisons among Urdu scripts are unaffected. Removing the 291 facts changes RankC with English by at most 2.5 points under any rule and model.
+
+\section{Results and Discussion}
+Intervals are given in parentheses. Differences are in percentage points. The order of models is BLOOM-560M, 3B, 7.1B, XGLM, and Qwen2.5 wherever five values are listed.
+
+\begin{table*}[t]
+\caption{Accuracy and RankC With English on 3,036 Facts (\%)}
+\label{tab:res}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|ccccc|ccccc|ccccc|}
+\hline
+ & \multicolumn{5}{c|}{\textbf{Accuracy, calibrated rule}} & \multicolumn{5}{c|}{\textbf{RankC with English, mean rule}} & \multicolumn{5}{c|}{\textbf{RankC with English, calibrated rule}}\\
+ & \multicolumn{3}{c}{BLOOM} & XGLM & Qwen & \multicolumn{3}{c}{BLOOM} & XGLM & Qwen & \multicolumn{3}{c}{BLOOM} & XGLM & Qwen\\
+\textbf{Condition} & 560M & 3B & 7.1B & 7.5B & 7B & 560M & 3B & 7.1B & 7.5B & 7B & 560M & 3B & 7.1B & 7.5B & 7B\\
+\hline
+\arab & 10.3 & 12.9 & 13.7 & 21.9 & 23.2 & 15.5 & 15.8 & 15.7 & 19.2 & 24.2 & 20.4 & 21.1 & 23.8 & 31.4 & 30.5\\
+\deva & 11.7 & 12.8 & 15.8 & 17.8 & 23.3 & 17.1 & 20.9 & 22.1 & 20.5 & 23.0 & 21.2 & 23.8 & 26.2 & 27.4 & 30.6\\
+\rom & 18.5 & 20.0 & 22.1 & 16.2 & 22.8 & 36.1 & 35.2 & 36.0 & 44.4 & 37.0 & 32.8 & 31.7 & 34.0 & 32.1 & 31.2\\
+\romp & 11.4 & 11.4 & 10.9 & 12.3 & 11.4 & 18.9 & 18.9 & 19.9 & 19.2 & 18.5 & 18.3 & 19.4 & 20.3 & 22.9 & 20.0\\
+\hline
+Hindi & 11.7 & 16.1 & 18.3 & 20.6 & 28.0 & 16.5 & 20.0 & 21.0 & 20.3 & 28.5 & 23.0 & 27.5 & 28.0 & 29.2 & 34.4\\
+English & 45.3 & 51.1 & 49.1 & 48.3 & 48.2 & -- & -- & -- & -- & -- & -- & -- & -- & -- & --\\
+\hline
+\multicolumn{16}{l}{\rule{0pt}{2.4ex}Random: accuracy 10.9, RankC 17.1.}
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\caption{RankC When Only the Wording or Only the Script Changes (\%, Calibrated Rule, 2,888 Facts)}
+\label{tab:pairs}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{|l|ccccc|}
+\hline
+ & \multicolumn{3}{c}{BLOOM} & XGLM & Qwen\\
+\textbf{Comparison} & 560M & 3B & 7.1B & 7.5B & 7B\\
+\hline
+\multicolumn{6}{|l|}{\emph{Same script, new wording}}\\
+\arab, reworded & 75.2 & 73.3 & 73.2 & 63.4 & 62.7\\
+\rom, reworded & 63.9 & 63.8 & 66.1 & 57.7 & 60.0\\
+English, reworded & 91.3 & 91.2 & 88.7 & 85.6 & 82.0\\
+\hline
+\multicolumn{6}{|l|}{\emph{Same wording, new script}}\\
+\arab\ / \deva & 28.1 & 26.6 & 26.3 & 27.1 & 34.8\\
+\arab\ / \rom & 20.1 & 17.9 & 18.6 & 19.8 & 32.4\\
+\deva\ / \rom & 16.6 & 16.3 & 19.1 & 18.9 & 32.5\\
+\hline
+\multicolumn{6}{l}{\rule{0pt}{2.4ex}Random floor on these facts: 16.8.}
+\end{tabular}
+\end{table}
+
+\subsection{H1: Script Changes Rankings More Than Wording Does}
+Table~\ref{tab:pairs} gives the main comparison. Rewording the \arab\ prompt leaves RankC at 63\% to 75\%, and rewording \rom\ at 58\% to 66\%. Changing the script while keeping the words brings it down to 16\% to 35\%. Measured against reworded \arab, the gap is 28 to 59 points under the calibrated rule. Its interval excludes zero for every model, script pair, and full-sentence rule. Script is therefore not just another source of prompt noise. One caution applies: rewording keeps the candidate strings identical, while a new script changes them too. The gap measures the effect of writing both prompt and candidates in another script.
+
+In BLOOM and XGLM, \rom\ agrees with the other two scripts only slightly above the random floor, or at it. Qwen2.5 is more consistent (32\% to 35\%), but still far below its rewording baseline. All three scripts share the same top answer for only 2\% to 4\% of the facts in BLOOM and XGLM, and for 14\% in Qwen2.5. For example, BLOOM-3B completes ``Edmonton is the capital of'' with Alberta in \rom\ but with Ethiopia in \arab\ and \deva.
+
+\deva\ agrees more with natural Hindi (40\% to 51\%) than with \arab\ (27\% to 35\%), although \arab\ contains exactly the same words. Sharing a script appears to matter more than sharing the Urdu wording.
+
+Agreement above the floor is not by itself evidence of shared knowledge. Ranking candidates only by BLOOM token count, shortest first, with no model at all, gives 40.2\% for \arab\ / \deva. The real BLOOM scores under the sum rule give 39.8\% to 44.2\%.
+
+\textbf{Model size.} Larger BLOOM models are not more consistent across scripts. From 560M to 7.1B, \arab\ / \deva\ moves from 28.0\% to 26.6\% and \arab\ / \rom\ from 20.3\% to 19.1\% on all facts. Qi et al.\ report a similar pattern across languages \cite{qi}. We see it within one language.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 2, vertical sep=12mm}, width=0.84\columnwidth, height=41mm,
+ ymin=0.5, ymax=5.5, ytick={1,2,3,4,5}, yticklabels={Qwen2.5-7B,XGLM-7.5B,BLOOM-7.1B,BLOOM-3B,BLOOM-560M},
+ tick label style={font=\scriptsize}, title style={font=\footnotesize, yshift=-1.5mm}, xlabel style={font=\scriptsize},
+ xmajorgrids, grid style={gray!25}, extra x ticks={0}, extra x tick labels={}, extra x tick style={grid=major, major grid style={black, thick}}]
+\nextgroupplot[title={(a) \rom\ minus \arab}, xmin=-15, xmax=40]
+\addplot[only marks, mark=square*, mark size=1.6pt, orange!85!black, error bars/.cd, x dir=both, x explicit] table[x=x, y=y, x error minus=m, x error plus=p] {
+x y m p
+20.5 5.15 11.5 11.0
+19.4 4.15 11.0 11.5
+20.3 3.15 10.9 11.4
+25.2 2.15 24.7 9.0
+12.7 1.15 12.5 7.1
+};
+\addplot[only marks, mark=*, mark size=1.6pt, blue!70!black, error bars/.cd, x dir=both, x explicit] table[x=x, y=y, x error minus=m, x error plus=p] {
+x y m p
+12.3 4.85 5.9 5.7
+10.6 3.85 3.5 3.6
+10.2 2.85 3.3 4.6
+0.7 1.85 11.8 5.7
+0.6 0.85 3.9 5.3
+};
+\nextgroupplot[title={(b) \romp\ minus \rom}, xmin=-35, xmax=20, xlabel={Change in RankC with English (points)},
+ legend style={font=\scriptsize, draw=none, fill=none, at={(0.99,0.5)}, anchor=east}]
+\addplot[only marks, mark=square*, mark size=1.6pt, orange!85!black, error bars/.cd, x dir=both, x explicit] table[x=x, y=y, x error minus=m, x error plus=p] {
+x y m p
+-17.2 5.15 7.9 8.6
+-16.4 4.15 10.2 8.8
+-16.2 3.15 9.9 9.0
+-25.2 2.15 5.5 15.9
+-18.5 1.15 10.0 9.1
+};
+\addlegendentry{mean}
+\addplot[only marks, mark=*, mark size=1.6pt, blue!70!black, error bars/.cd, x dir=both, x explicit] table[x=x, y=y, x error minus=m, x error plus=p] {
+x y m p
+-14.4 4.85 3.9 5.5
+-12.3 3.85 9.4 3.9
+-13.8 2.85 7.5 4.8
+-9.2 1.85 5.3 2.9
+-11.2 0.85 15.2 7.1
+};
+\addlegendentry{calibrated}
+\end{groupplot}
+\end{tikzpicture}
+\caption{Effect of (a) Roman script and (b) phonetic spelling on RankC with English. Bars are 95\% intervals over relations.}
+\label{fig:effects}
+\end{figure}
+
+\subsection{H2: The Roman Advantage Depends on Length and Model}
+Table~\ref{tab:res} and Fig.~\ref{fig:effects}(a) compare each script with English. Under the standard mean rule, \rom\ is closer to English than \arab\ in all five models, by 12.7 to 25.2 points, and every interval excludes zero. Under the sum rule the difference ranges from $-3.6$ to 4.9, and every interval includes zero. A study that used either rule alone would reach a different conclusion.
+
+The calibrated rule separates the model families. In BLOOM, the advantage falls by about half, to 12.3, 10.6, and 10.2 points, and remains clear. Accuracy also improves, by 7.1 to 8.4 points. In XGLM and Qwen2.5 the advantage disappears: 0.7 ($-11.1$ to 6.4) and 0.6 ($-3.3$ to 5.9). Roman Urdu is also not more accurate there ($-5.7$ and $-0.4$, both intervals including zero). These models handle standard Urdu better than BLOOM does, with a calibrated accuracy of 21.9\% and 23.2\% in \arab\ against 10.3\% to 13.7\%. Roman script thus seems to help only where standard Urdu is handled poorly, although three families are too few to establish this.
+
+\begin{table*}[t]
+\caption{Change in Agreement With English on Candidate Pairs of Equal Length (Points, 95\% Interval)}
+\label{tab:match}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Candidate pairs} & \textbf{BLOOM-560M} & \textbf{BLOOM-3B} & \textbf{BLOOM-7.1B} & \textbf{XGLM-7.5B} & \textbf{Qwen2.5-7B}\\
+\hline
+\multicolumn{6}{|l|}{\emph{\rom\ minus \arab}}\\
+All & 4.5 ($-1.5$, 7.7) & $-0.1$ ($-5.3$, 2.6) & 0.7 ($-7.2$, 3.6) & 2.1 ($-3.9$, 6.1) & 1.5 ($-2.4$, 6.8)\\
+Both same & 6.1 (3.7, 9.7) & $-0.1$ ($-4.6$, 4.4) & 2.6 (0.9, 4.9) & 4.3 (2.1, 9.0) & 1.4 ($-2.9$, 9.8)\\
+Neither same & $-4.8$ ($-11.4$, 16.2) & $-6.8$ ($-20.0$, 4.5) & $-15.7$ ($-27.5$, $-0.5$) & $-11.5$ ($-17.4$, 1.3) & $-0.5$ ($-7.0$, 3.8)\\
+\hline
+\multicolumn{6}{|l|}{\emph{\romp\ minus \rom}}\\
+All & $-13.7$ ($-17.4$, $-5.3$) & $-6.5$ ($-9.7$, $-1.6$) & $-9.1$ ($-10.6$, $-7.3$) & $-8.4$ ($-10.3$, $-5.0$) & $-5.5$ ($-11.1$, 0.1)\\
+Both same & $-16.4$ ($-19.6$, $-11.2$) & $-7.5$ ($-10.7$, $-0.7$) & $-11.0$ ($-12.5$, $-8.7$) & $-10.6$ ($-12.7$, $-7.2$) & $-5.5$ ($-11.5$, 0.3)\\
+Neither same & 6.2 ($-8.8$, 10.9) & 0.7 ($-2.6$, 5.1) & $-2.7$ ($-6.6$, 6.6) & 1.0 ($-8.3$, 8.3) & $-7.3$ ($-13.5$, $-5.2$)\\
+\hline
+\multicolumn{6}{l}{\rule{0pt}{2.4ex}``Same'': the \rom\ candidate is identical to the English string. Pairs with only one identical candidate are counted under ``All'' only.}
+\end{tabular}
+\end{table*}
+
+The stricter control goes further (Table~\ref{tab:match}). On pairs of equal length, the advantage of \rom\ over \arab\ is between $-0.1$ and 4.5 points, and the interval includes zero in all five models. The two controls differ in scope. These pairs are 10\% to 18\% of all candidate pairs, and they weight every position equally, while RankC rewards the top position. Our reading is cautious: we find no reliable advantage of Roman Urdu that holds across models and controls.
+
+\subsection{H3: English-Like Spelling Matters}
+Moving from \rom\ to \romp\ keeps the alphabet but removes English-like spelling. This lowers RankC with English in all five models (Fig.~\ref{fig:effects}(b)). The loss is 9.2 to 14.4 points under the calibrated rule. It also appears under the mean, sum, and candidate mean rules, and all 20 intervals exclude zero. On equal-length pairs, \rom\ agrees with English on 59\% to 64\% of pairs and \romp\ on 49\% to 55\%, close to the chance level of 50\%. Here the interval excludes zero in four models and just includes it in Qwen2.5.
+
+Table~\ref{tab:match} shows where the loss comes from. In BLOOM and XGLM it is 7.5 to 16.4 points when both Roman names are identical to the English strings, and no clear loss remains when neither is. Qwen2.5 does not follow this split: its loss is similar in both groups. The ``neither'' group is small (600 to 689 pairs), so this contrast is less certain than the overall effect.
+
+The Latin alphabet alone brings no benefit. \romp\ is Latin too, yet its calibrated RankC with English is below that of \arab\ in every model (Table~\ref{tab:res}). This pattern is consistent with H3: the loss accompanies the drop in subword overlap from about 0.6 to 0.1 or less. It does not prove that tokenization is the cause. Phonetic spelling is also unusual and probably rare in training text.
+
+\subsection{What One Script Hides}
+With calibrated scoring, the models are correct in at least one of the three scripts for 34\% to 44\% of the facts, but in all three for only 1\% to 7\%. The best single script reaches 18\% to 23\%. Part of the first number is chance, since three guesses succeed more often than one. Still, a test in one script gives an incomplete picture of which Urdu facts a model ranks correctly.
+
+\section{Limitations}
+\textbf{Language review.} No native speaker has systematically reviewed the lexicon, the rewordings, or the list of wrong entity pairs. Two AI reviews covered a sample of the conversions. We corrected the split names and five misspelled phonetic template words that they or our checks found. This changed the calibrated effects in BLOOM-560M and 3B by at most 0.5 points, but other errors, such as missing \emph{izafat}, remain.
+\textbf{Low accuracy.} In BLOOM, calibrated accuracy in \arab\ and \deva\ is close to chance (10.3\% to 15.8\%), so RankC there may reflect surface preferences more than knowledge.
+\textbf{Training exposure.} Script is confounded with how often a model saw it. The BLOOM model card lists Hindi at 0.70 and Urdu at 0.10 in its table of language percentages, and does not list Roman Urdu separately \cite{card}.
+\textbf{Data.} Seven relations carry the rewording baseline. Many relations have several true answers but one marked as correct. We do not adjust the intervals for multiple comparisons, and we did not test facts from outside BMLAMA.
+
+\section{Conclusion}
+We changed the script of Urdu while keeping the language, facts, and candidates fixed. In five models from three families, this alters factual rankings far more than rewording the prompt does. Much of the apparent closeness of Roman Urdu to English comes from how scores treat length. It halves in BLOOM after calibration and vanishes in XGLM and Qwen2.5. The benefit of English-like spelling is more robust and appears in every model. Two practical lessons follow. Consistency studies across scripts should report a length control next to the standard score, and Urdu evaluation should not rely on a single script. The next steps are a native-speaker review, facts from outside BMLAMA, and a direct test of the tokenizer's role.
+
+\section*{Code and Data Availability}
+Code, converted data, and saved scores are available at \url{\repourl}.
+
+\section*{Acknowledgment}
+AI tools were used to assist with code, the first draft of the lexicon, the rewordings, the data audit, the literature search, and the drafting of this report. The authors are responsible for the content.
+
+\begin{thebibliography}{00}
+\footnotesize
+\bibitem{qi} J. Qi, R. Fern\'andez, and A. Bisazza, ``Cross-lingual consistency of factual knowledge in multilingual language models,'' in Proc. EMNLP, 2023, pp. 10650--10666, doi: 10.18653/v1/2023.emnlp-main.658. Code and data: \url{https://github.com/Betswish/Cross-Lingual-Consistency}.
+\bibitem{kassner} N. Kassner, P. Dufter, and H. Sch\"utze, ``Multilingual LAMA: Investigating knowledge in multilingual pretrained language models,'' in Proc. EACL, 2021, pp. 3250--3258, doi: 10.18653/v1/2021.eacl-main.284.
+\bibitem{ai} X. Ai, M. K. Ihsani, and M.-Y. Kan, ``Are knowledge and reference in multilingual language models cross-lingually consistent?'' in Findings of EMNLP, 2025, pp. 4975--5011, doi: 10.18653/v1/2025.findings-emnlp.267.
+\bibitem{klar} D. Mazumder, D. Pathak, P. Kodali, A. Joshi, A. Agarwal, and J. Patro, ``Evaluating cross-lingual knowledge consistency in code-mixed vis-a-vis Indian languages using IndicKLAR,'' in Findings of EMNLP, 2026, pp. 35250--35277.
+\bibitem{bandarkar} L. Bandarkar, A. Ansell, and T. Cohn, ``Large reasoning models struggle to transfer parametric knowledge across scripts,'' in Findings of EMNLP, 2026, pp. 29519--29529.
+\bibitem{umirage} A. Faheem, F. Ullah, M. Hammad, A. Hassan, M. S. Ayub, and A. Karim, ``U-MIRAGE: Benchmarking chain-of-thought reasoning for Urdu medical QA,'' in Proc. 2nd Workshop on NLP for Languages Using Arabic Script, 2026, pp. 453--460.
+\bibitem{petrov} A. Petrov, E. La Malfa, P. H. S. Torr, and A. Bibi, ``Language model tokenizers introduce unfairness between languages,'' in Adv. Neural Inf. Process. Syst., vol. 36, 2023, pp. 36963--36990.
+\bibitem{holtzman} A. Holtzman, P. West, V. Shwartz, Y. Choi, and L. Zettlemoyer, ``Surface form competition: Why the highest probability answer isn't always right,'' in Proc. EMNLP, 2021, pp. 7038--7051, doi: 10.18653/v1/2021.emnlp-main.564.
+\bibitem{cameron} A. C. Cameron, J. B. Gelbach, and D. L. Miller, ``Bootstrap-based improvements for inference with clustered errors,'' Rev. Econ. Stat., vol. 90, no. 3, pp. 414--427, 2008.
+\bibitem{bloom} BigScience Workshop, T. Le Scao \emph{et al.}, ``BLOOM: A 176B-parameter open-access multilingual language model,'' arXiv:2211.05100, 2022.
+\bibitem{xglm} X. V. Lin \emph{et al.}, ``Few-shot learning with multilingual generative language models,'' in Proc. EMNLP, 2022, pp. 9019--9052, doi: 10.18653/v1/2022.emnlp-main.616.
+\bibitem{qwen} Qwen Team, ``Qwen2.5 technical report,'' arXiv:2412.15115, 2024.
+\bibitem{card} BigScience, ``BLOOM-560m model card.'' [Online]. Available: \url{https://huggingface.co/bigscience/bloom-560m}
+\end{thebibliography}
+
+\end{document}

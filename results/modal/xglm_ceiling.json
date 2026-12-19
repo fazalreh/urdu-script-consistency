@@ -1,0 +1,217 @@
+{
+ "n": 2888,
+ "nrel": 7,
+ "mean": {
+  "paraphrase": {
+   "ur": {
+    "mean": 72.7,
+    "rel": [
+     61.9,
+     85.9
+    ]
+   },
+   "ur_roman": {
+    "mean": 68.3,
+    "rel": [
+     63.7,
+     79.8
+    ]
+   },
+   "en": {
+    "mean": 90.6,
+    "rel": [
+     88.1,
+     94.7
+    ]
+   }
+  },
+  "script": {
+   "ur|ur_deva": {
+    "mean": 27.6,
+    "rel": [
+     25.0,
+     32.3
+    ]
+   },
+   "ur|ur_roman": {
+    "mean": 17.1,
+    "rel": [
+     14.1,
+     25.7
+    ]
+   },
+   "ur_deva|ur_roman": {
+    "mean": 15.5,
+    "rel": [
+     14.4,
+     18.4
+    ]
+   }
+  },
+  "ur_paraphrase_minus_script": {
+   "ur|ur_deva": {
+    "mean": 45.1,
+    "rel": [
+     36.1,
+     58.0
+    ]
+   },
+   "ur|ur_roman": {
+    "mean": 55.6,
+    "rel": [
+     45.6,
+     66.5
+    ]
+   },
+   "ur_deva|ur_roman": {
+    "mean": 57.2,
+    "rel": [
+     46.5,
+     68.6
+    ]
+   }
+  }
+ },
+ "sum": {
+  "paraphrase": {
+   "ur": {
+    "mean": 64.1,
+    "rel": [
+     50.5,
+     78.0
+    ]
+   },
+   "ur_roman": {
+    "mean": 56.8,
+    "rel": [
+     48.4,
+     72.5
+    ]
+   },
+   "en": {
+    "mean": 86.6,
+    "rel": [
+     80.1,
+     96.5
+    ]
+   }
+  },
+  "script": {
+   "ur|ur_deva": {
+    "mean": 42.1,
+    "rel": [
+     37.4,
+     48.5
+    ]
+   },
+   "ur|ur_roman": {
+    "mean": 34.5,
+    "rel": [
+     33.4,
+     36.2
+    ]
+   },
+   "ur_deva|ur_roman": {
+    "mean": 35.9,
+    "rel": [
+     33.5,
+     42.0
+    ]
+   }
+  },
+  "ur_paraphrase_minus_script": {
+   "ur|ur_deva": {
+    "mean": 22.0,
+    "rel": [
+     7.1,
+     37.2
+    ]
+   },
+   "ur|ur_roman": {
+    "mean": 29.6,
+    "rel": [
+     15.9,
+     42.5
+    ]
+   },
+   "ur_deva|ur_roman": {
+    "mean": 28.1,
+    "rel": [
+     15.7,
+     39.4
+    ]
+   }
+  }
+ },
+ "cal": {
+  "paraphrase": {
+   "ur": {
+    "mean": 63.4,
+    "rel": [
+     50.4,
+     75.4
+    ]
+   },
+   "ur_roman": {
+    "mean": 57.7,
+    "rel": [
+     51.6,
+     70.3
+    ]
+   },
+   "en": {
+    "mean": 85.6,
+    "rel": [
+     78.8,
+     96.1
+    ]
+   }
+  },
+  "script": {
+   "ur|ur_deva": {
+    "mean": 27.1,
+    "rel": [
+     25.2,
+     31.0
+    ]
+   },
+   "ur|ur_roman": {
+    "mean": 19.8,
+    "rel": [
+     17.3,
+     22.9
+    ]
+   },
+   "ur_deva|ur_roman": {
+    "mean": 18.9,
+    "rel": [
+     16.5,
+     24.3
+    ]
+   }
+  },
+  "ur_paraphrase_minus_script": {
+   "ur|ur_deva": {
+    "mean": 36.3,
+    "rel": [
+     23.1,
+     48.6
+    ]
+   },
+   "ur|ur_roman": {
+    "mean": 43.6,
+    "rel": [
+     30.7,
+     57.4
+    ]
+   },
+   "ur_deva|ur_roman": {
+    "mean": 44.5,
+    "rel": [
+     30.5,
+     57.5
+    ]
+   }
+  }
+ }
+}
