@@ -1,0 +1,26 @@
+# Items that at least one of the two LLM judges marked "no" or "unsure" and that were not corrected in data/v2. One Urdu string per line.
+# subjects
+مائیکل اینجلو
+حروف تہجی
+نظام شمسی
+واشنگٹن پوسٹ
+یوحنا پولس دوم
+ولادیمیر پیوتن
+ایسوسی ایشن فٹ بال
+آذربائیجان
+# candidates
+لٹویا
+ستراسبورگ
+بنگلہ دیش
+الجزائر
+فلسفہ
+نیپچون
+آذربائیجانی
+گوانگژو
+میدرد
+ایمسٹرڈیم
+برشلونہ
+ملائیشیا
+کروشیائی زبان
+کوسووہ
+کروشیا

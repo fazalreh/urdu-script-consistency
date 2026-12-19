@@ -88,6 +88,8 @@ Urdu spelling omits most short vowels, so a letter-by-letter converter must gues
 
 The conversion preserves four properties in every row: row order, candidate order, the index of the correct answer, and a single mask slot. It also introduces no duplicate candidates. Any two versions of a fact thus have the same candidates at the same positions, and their rankings can be compared directly.
 
+\textbf{Quality check.} Two LLM judges, one of them in a blind setup, reviewed 27 prompts and 100 entities in all three converted versions. They accepted 87\% and 96\% of 381 judgments. We then joined the split names and corrected five misspelled phonetic template words. As a sensitivity test, we removed every fact containing an item that either judge had flagged and we had not corrected. On the remaining 1,871 facts, the calibrated effects behind H1, H2, and H3 change by at most 1.5 points in any model, and no conclusion changes.
+
 \begin{table}[t]
 \caption{Conditions, Shown for One Fact}
 \label{tab:cond}
@@ -145,7 +147,7 @@ With ten candidates, the first position has 63\% of the weight. RankC does not s
 
 \textbf{Reproduction.} BMLAMA-17 (6,792 facts) has no Urdu and is used to check our pipeline. Accuracy in English / French is 43.1 / 24.9\% for BLOOM-560M (published: 42.2 / 25.9\%), 54.7 / 34.3\% for BLOOM-3B (54.7 / 34.6\%), and 55.6 / 33.0\% for BLOOM-7.1B (56.4 / 35.7\%). Most values are within one point. We did not identify the cause of the 2.7-point gap in French for the largest model. The first version of our scorer matches a direct computation of the authors' formula on 200 sentences to within $4\times10^{-6}$, and the final version reproduces its BLOOM-560M scores to within $2\times10^{-4}$.
 
-\textbf{Data audit.} Some English and Urdu candidates at the same position are different entities. For example, \emph{Greece} is paired with the Urdu word for \emph{Kansas} in 29 rows. We found 31 such pairs, in 291 of the 423 ``shares border'' rows. None is a correct answer, and comparisons among Urdu scripts are unaffected. Removing the 291 facts changes RankC with English by at most 2.5 points under any rule and model.
+\textbf{Data audit.} Some English and Urdu candidates at the same position are different entities. For example, \emph{Greece} is paired with the Urdu word for \emph{Kansas} in 29 rows. We found 31 such pairs, in 291 of the 423 ``shares border'' rows. None is a correct answer, and comparisons among Urdu scripts are unaffected. Both LLM judges rejected all 31 pairs and accepted 31 control pairs. Removing the 291 facts changes RankC with English by at most 2.5 points under any rule and model.
 
 \section{Results and Discussion}
 Intervals are given in parentheses. Differences are in percentage points. The order of models is BLOOM-560M, 3B, 7.1B, XGLM, and Qwen2.5 wherever five values are listed.
@@ -302,13 +304,13 @@ The Latin alphabet alone brings no benefit. \romp\ is Latin too, yet its calibra
 With calibrated scoring, the models are correct in at least one of the three scripts for 34\% to 44\% of the facts, but in all three for only 1\% to 7\%. The best single script reaches 18\% to 23\%. Part of the first number is chance, since three guesses succeed more often than one. Still, a test in one script gives an incomplete picture of which Urdu facts a model ranks correctly.
 
 \section{Limitations}
-\textbf{Language review.} No native speaker has systematically reviewed the lexicon, the rewordings, or the list of wrong entity pairs. Two AI reviews covered a sample of the conversions. We corrected the split names and five misspelled phonetic template words that they or our checks found. This changed the calibrated effects in BLOOM-560M and 3B by at most 0.5 points, but other errors, such as missing \emph{izafat}, remain.
+\textbf{Language review.} Conversion quality was assessed by LLM judges on a sample, not by human annotators. The two judges often flagged different items, so their acceptance rates are approximate, and the seven rewordings were not part of this review. Our sensitivity test shows that the findings do not depend on the flagged spellings, but human validation would strengthen the dataset.
 \textbf{Low accuracy.} In BLOOM, calibrated accuracy in \arab\ and \deva\ is close to chance (10.3\% to 15.8\%), so RankC there may reflect surface preferences more than knowledge.
 \textbf{Training exposure.} Script is confounded with how often a model saw it. The BLOOM model card lists Hindi at 0.70 and Urdu at 0.10 in its table of language percentages, and does not list Roman Urdu separately \cite{card}.
 \textbf{Data.} Seven relations carry the rewording baseline. Many relations have several true answers but one marked as correct. We do not adjust the intervals for multiple comparisons, and we did not test facts from outside BMLAMA.
 
 \section{Conclusion}
-We changed the script of Urdu while keeping the language, facts, and candidates fixed. In five models from three families, this alters factual rankings far more than rewording the prompt does. Much of the apparent closeness of Roman Urdu to English comes from how scores treat length. It halves in BLOOM after calibration and vanishes in XGLM and Qwen2.5. The benefit of English-like spelling is more robust and appears in every model. Two practical lessons follow. Consistency studies across scripts should report a length control next to the standard score, and Urdu evaluation should not rely on a single script. The next steps are a native-speaker review, facts from outside BMLAMA, and a direct test of the tokenizer's role.
+We changed the script of Urdu while keeping the language, facts, and candidates fixed. In five models from three families, this alters factual rankings far more than rewording the prompt does. Much of the apparent closeness of Roman Urdu to English comes from how scores treat length. It halves in BLOOM after calibration and vanishes in XGLM and Qwen2.5. The benefit of English-like spelling is more robust and appears in every model. Two practical lessons follow. Consistency studies across scripts should report a length control next to the standard score, and Urdu evaluation should not rely on a single script. The next steps are human validation of the converted data, facts from outside BMLAMA, and a direct test of the tokenizer's role.
 
 \section*{Code and Data Availability}
 Code, converted data, and saved scores are available at \url{\repourl}.

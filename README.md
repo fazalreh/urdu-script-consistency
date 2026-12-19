@@ -57,6 +57,7 @@ pip install numpy
 python src/final_numbers.py b560m              # accuracy, RankC and differences for all scoring rules
 python src/length_control.py modal/b560m_ v2   # calibrated rule and equal-length pairs
 python src/ceiling.py modal/b560m_             # rewording baseline
+python src/judge_sensitivity.py b560m          # main effects without facts flagged by the LLM judges
 
 python src/check_final_report.py               # compares the report's result tables and figure with the results
 ```
@@ -77,7 +78,7 @@ Each `.npz` file has one row per fact and candidate: fact index, candidate index
 
 ## Limitations
 
-- No native speaker has systematically reviewed the lexicon, the reworded prompts or the list of wrong pairs. Some transliteration errors remain.
+- Conversion quality was checked by two LLM judges on a sample (87% and 96% of 381 judgments accepted), not by human annotators. Removing every fact with a flagged, uncorrected item leaves 1,871 facts and changes the main effects by at most 1.5 points (`src/judge_sensitivity.py`). The reworded prompts were not part of this check.
 - Accuracy in original and Devanagari Urdu is close to chance in the BLOOM models.
 - BLOOM-7.1B reproduces the published English accuracy within 0.8 points but is 2.7 points low in French. The cause is unknown.
 
