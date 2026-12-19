@@ -11,7 +11,6 @@
 \pgfplotsset{compat=1.15}
 \usepgfplotslibrary{groupplots}
 \usetikzlibrary{arrows.meta,positioning}
-\newcommand{\repourl}{https://github.com/fazalreh/urdu-script-consistency}
 \newcommand{\arab}{\mbox{Ur-Arab}}
 \newcommand{\deva}{\mbox{Ur-Deva}}
 \newcommand{\rom}{\mbox{Ur-Rom}}
@@ -313,7 +312,7 @@ With calibrated scoring, the models are correct in at least one of the three scr
 We changed the script of Urdu while keeping the language, facts, and candidates fixed. In five models from three families, this alters factual rankings far more than rewording the prompt does. Much of the apparent closeness of Roman Urdu to English comes from how scores treat length. It halves in BLOOM after calibration and vanishes in XGLM and Qwen2.5. The benefit of English-like spelling is more robust and appears in every model. Two practical lessons follow. Consistency studies across scripts should report a length control next to the standard score, and Urdu evaluation should not rely on a single script. The next steps are human validation of the converted data, facts from outside BMLAMA, and a direct test of the tokenizer's role.
 
 \section*{Code and Data Availability}
-Code, converted data, and saved scores are available at \url{\repourl}.
+Code, converted data, and saved scores are available at \url{https://github.com/fazalreh/urdu-script-consistency}.
 
 \section*{Acknowledgment}
 AI tools were used throughout this project, including for code. Two LLMs also served as judges of the converted scripts, because no native speakers were available to verify them. The authors are responsible for the content.
